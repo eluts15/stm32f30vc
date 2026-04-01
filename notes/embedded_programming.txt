@@ -1,0 +1,25 @@
+# Intro to Embedded Programming
+
+"An embedded system is a specialized computer system -- a combination of a computer processor, computer memory, and IO peripheral devices -- 
+that has a dedicated function within a larger mechanical or electronic system" https://en.wikipedia.org/wiki/Embedded_system
+
+Embedded systems often control physical operations of the machine that it is embedded within, it often has real-time computing constraints.
+
+Single microprocessor board with programs stored in ROM.
+
+- digital signal processors (DSP)
+- field-programmable gate arrays (FPGA)
+- real-time operating system (RTOS)
+
+
+Embedded systems are designed to do some `specific task`, rather than be a general-purpose computer for multiple tasks.
+
+
+
+"Embedded systems are characterized by a variety of features. They are designed for a specific task and have real-time performance constraints that must be met, for reasons such as safety and usability. 
+They are also generally low-power, low-cost, and small-sized, with a fast boot-up time." https://www.vationventures.com/glossary/embedded-systems-definition-explanation-and-use-cases
+
+Use cases:
+
+subsystems of machines: avionics in aircrafts, astrionics in spacecraft
+IoT

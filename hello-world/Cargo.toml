@@ -1,0 +1,15 @@
+[workspace]
+members = [
+    "auxiliary"
+]
+
+[package]
+name = "hello-world"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+aux6 = { path = "auxiliary" }
+cortex-m = "0.7.7"
+cortex-m-rt = "0.6.15"
+panic-itm = "0.4.2"

@@ -1,0 +1,1946 @@
+
+registers:	file format elf32-littlearm
+
+Disassembly of section .text:
+
+08000194 <Reset>:
+ 8000194:      	push	{r7, lr}
+ 8000196:      	mov	r7, sp
+ 8000198:      	bl	0x80003c8 <__pre_init>  @ imm = #0x22c
+ 800019c:      	movw	r0, #0x4
+ 80001a0:      	movw	r1, #0x0
+ 80001a4:      	movt	r0, #0x2000
+ 80001a8:      	movt	r1, #0x2000
+ 80001ac:      	cmp	r1, r0
+ 80001ae:      	bhs	0x80001d2 <Reset+0x3e>  @ imm = #0x20
+ 80001b0:      	movs	r2, #0x0
+ 80001b2:      	str	r2, [r1], #4
+ 80001b6:      	cmp	r1, r0
+ 80001b8:      	bhs	0x80001d2 <Reset+0x3e>  @ imm = #0x16
+ 80001ba:      	str	r2, [r1], #4
+ 80001be:      	cmp	r1, r0
+ 80001c0:      	itt	lo
+ 80001c2:      	strlo	r2, [r1], #4
+ 80001c6:      	cmplo	r1, r0
+ 80001c8:      	bhs	0x80001d2 <Reset+0x3e>  @ imm = #0x6
+ 80001ca:      	str	r2, [r1], #4
+ 80001ce:      	cmp	r1, r0
+ 80001d0:      	blo	0x80001b2 <Reset+0x1e>  @ imm = #-0x22
+ 80001d2:      	movw	r1, #0x0
+ 80001d6:      	movw	r0, #0x0
+ 80001da:      	movt	r1, #0x2000
+ 80001de:      	movt	r0, #0x2000
+ 80001e2:      	cmp	r0, r1
+ 80001e4:      	bhs	0x8000204 <Reset+0x70>  @ imm = #0x1c
+ 80001e6:      	adds	r2, r0, #0x4
+ 80001e8:      	cmp	r1, r2
+ 80001ea:      	it	hi
+ 80001ec:      	movhi	r2, r1
+ 80001ee:      	mvns	r1, r0
+ 80001f0:      	add	r1, r2
+ 80001f2:      	bic	r1, r1, #0x3
+ 80001f6:      	adds	r2, r1, #0x4
+ 80001f8:      	movw	r1, #0x1744
+ 80001fc:      	movt	r1, #0x800
+ 8000200:      	bl	0x8001346 <__aeabi_memcpy4> @ imm = #0x1142
+ 8000204:      	movw	r0, #0xed88
+ 8000208:      	movt	r0, #0xe000
+ 800020c:      	ldr	r1, [r0]
+ 800020e:      	orr	r1, r1, #0xf00000
+ 8000212:      	str	r1, [r0]
+ 8000214:      	bl	0x80003be <ResetTrampoline> @ imm = #0x1a6
+
+08000218 <main>:
+ 8000218:      	push	{r7, lr}
+ 800021a:      	mov	r7, sp
+ 800021c:      	bl	0x8000220 <registers::__cortex_m_rt_main::h943f1fbb6d2b8aeb> @ imm = #0x0
+
+08000220 <registers::__cortex_m_rt_main::h943f1fbb6d2b8aeb>:
+ 8000220:      	push	{r7, lr}
+ 8000222:      	mov	r7, sp
+ 8000224:      	bl	0x800024a <aux7::init::h3f77de2b27ee0729> @ imm = #0x22
+ 8000228:      	movw	r0, #0x1018
+ 800022c:      	mov.w	r1, #0x200
+ 8000230:      	movt	r0, #0x4800
+ 8000234:      	str	r1, [r0]
+ 8000236:      	mov.w	r1, #0x800
+ 800023a:      	str	r1, [r0]
+ 800023c:      	mov.w	r1, #0x2000000
+ 8000240:      	str	r1, [r0]
+ 8000242:      	mov.w	r1, #0x8000000
+ 8000246:      	str	r1, [r0]
+ 8000248:      	b	0x8000248 <registers::__cortex_m_rt_main::h943f1fbb6d2b8aeb+0x28> @ imm = #-0x4
+
+0800024a <aux7::init::h3f77de2b27ee0729>:
+ 800024a:      	push	{r4, r5, r6, r7, lr}
+ 800024c:      	add	r7, sp, #0xc
+ 800024e:      	str	r8, [sp, #-4]!
+ 8000252:      	sub	sp, #0x28
+ 8000254:      	bl	0x80005d4 <__primask_r> @ imm = #0x37c
+ 8000258:      	mov	r4, r0
+ 800025a:      	bl	0x80005cc <__cpsid>     @ imm = #0x36e
+ 800025e:      	movw	r0, #0x0
+ 8000262:      	movt	r0, #0x2000
+ 8000266:      	ldrb	r5, [r0]
+ 8000268:      	cmp	r5, #0x0
+ 800026a:      	itt	eq
+ 800026c:      	moveq	r1, #0x1
+ 800026e:      	strbeq	r1, [r0]
+ 8000270:      	lsls	r0, r4, #0x1f
+ 8000272:      	it	eq
+ 8000274:      	bleq	0x80005d0 <__cpsie>     @ imm = #0x358
+ 8000278:      	cmp	r5, #0x0
+ 800027a:      	bne.w	0x800038c <aux7::init::h3f77de2b27ee0729+0x142> @ imm = #0x10e
+ 800027e:      	movs	r0, #0x0
+ 8000280:      	str	r0, [sp, #0x20]
+ 8000282:      	str	r0, [sp, #0x18]
+ 8000284:      	str	r0, [sp, #0x10]
+ 8000286:      	str	r0, [sp, #0x8]
+ 8000288:      	str	r0, [sp]
+ 800028a:      	mov	r0, sp
+ 800028c:      	adds	r0, #0x28
+ 800028e:      	bl	0x8000398 <_ZN13stm32f3xx_hal4gpio5gpioe84_$LT$impl$u20$stm32f3xx_hal..gpio..GpioExt$u20$for$u20$stm32f3..stm32f303..GPIOE$GT$5split17he8108d9b674af6efE> @ imm = #0x106
+ 8000292:      	movw	r4, #0x1000
+ 8000296:      	mov.w	r8, #0x1
+ 800029a:      	movt	r4, #0x4800
+ 800029e:      	ldr	r0, [r4]
+ 80002a0:      	bfi	r0, r8, #18, #2
+ 80002a4:      	str	r0, [r4]
+ 80002a6:      	ldr	r0, [r4, #0x4]
+ 80002a8:      	bic	r0, r0, #0x200
+ 80002ac:      	str	r0, [r4, #0x4]
+ 80002ae:      	ldr	r0, [r4]
+ 80002b0:      	bfi	r0, r8, #16, #2
+ 80002b4:      	str	r0, [r4]
+ 80002b6:      	ldr	r0, [r4, #0x4]
+ 80002b8:      	bic	r0, r0, #0x100
+ 80002bc:      	str	r0, [r4, #0x4]
+ 80002be:      	ldr	r0, [r4]
+ 80002c0:      	bfi	r0, r8, #20, #2
+ 80002c4:      	str	r0, [r4]
+ 80002c6:      	ldr	r0, [r4, #0x4]
+ 80002c8:      	bic	r0, r0, #0x400
+ 80002cc:      	str	r0, [r4, #0x4]
+ 80002ce:      	ldr	r0, [r4]
+ 80002d0:      	bfi	r0, r8, #30, #2
+ 80002d4:      	str	r0, [r4]
+ 80002d6:      	ldr	r0, [r4, #0x4]
+ 80002d8:      	bic	r0, r0, #0x8000
+ 80002dc:      	str	r0, [r4, #0x4]
+ 80002de:      	ldr	r0, [r4]
+ 80002e0:      	bfi	r0, r8, #22, #2
+ 80002e4:      	str	r0, [r4]
+ 80002e6:      	ldr	r0, [r4, #0x4]
+ 80002e8:      	bic	r0, r0, #0x800
+ 80002ec:      	str	r0, [r4, #0x4]
+ 80002ee:      	ldr	r0, [r4]
+ 80002f0:      	bfi	r0, r8, #28, #2
+ 80002f4:      	str	r0, [r4]
+ 80002f6:      	ldr	r0, [r4, #0x4]
+ 80002f8:      	bic	r0, r0, #0x4000
+ 80002fc:      	str	r0, [r4, #0x4]
+ 80002fe:      	ldr	r0, [r4]
+ 8000300:      	bfi	r0, r8, #24, #2
+ 8000304:      	str	r0, [r4]
+ 8000306:      	ldr	r0, [r4, #0x4]
+ 8000308:      	bic	r0, r0, #0x1000
+ 800030c:      	str	r0, [r4, #0x4]
+ 800030e:      	ldr	r0, [r4]
+ 8000310:      	bfi	r0, r8, #26, #2
+ 8000314:      	str	r0, [r4]
+ 8000316:      	ldr	r0, [r4, #0x4]
+ 8000318:      	bic	r0, r0, #0x2000
+ 800031c:      	str	r0, [r4, #0x4]
+ 800031e:      	mov.w	r0, #0x2000000
+ 8000322:      	str	r0, [r4, #0x18]
+ 8000324:      	mov.w	r0, #0x1000000
+ 8000328:      	str	r0, [r4, #0x18]
+ 800032a:      	mov.w	r0, #0x4000000
+ 800032e:      	str	r0, [r4, #0x18]
+ 8000330:      	mov.w	r0, #0x80000000
+ 8000334:      	str	r0, [r4, #0x18]
+ 8000336:      	mov.w	r0, #0x8000000
+ 800033a:      	str	r0, [r4, #0x18]
+ 800033c:      	mov.w	r0, #0x40000000
+ 8000340:      	str	r0, [r4, #0x18]
+ 8000342:      	mov.w	r0, #0x10000000
+ 8000346:      	str	r0, [r4, #0x18]
+ 8000348:      	mov.w	r0, #0x20000000
+ 800034c:      	str	r0, [r4, #0x18]
+ 800034e:      	bl	0x80005d4 <__primask_r> @ imm = #0x282
+ 8000352:      	mov	r5, r0
+ 8000354:      	bl	0x80005cc <__cpsid>     @ imm = #0x274
+ 8000358:      	movw	r0, #0x1
+ 800035c:      	movt	r0, #0x2000
+ 8000360:      	ldrb	r6, [r0]
+ 8000362:      	cmp	r6, #0x0
+ 8000364:      	it	eq
+ 8000366:      	strbeq.w	r8, [r0]
+ 800036a:      	lsls	r0, r5, #0x1f
+ 800036c:      	it	eq
+ 800036e:      	bleq	0x80005d0 <__cpsie>     @ imm = #0x25e
+ 8000372:      	cmp	r6, #0x0
+ 8000374:      	itttt	eq
+ 8000376:      	moveq	r0, r4
+ 8000378:      	addeq	sp, #0x28
+ 800037a:      	ldreq	r8, [sp], #4
+ 800037e:      	popeq	{r4, r5, r6, r7, pc}
+ 8000380:      	movw	r0, #0x15ec
+ 8000384:      	movt	r0, #0x800
+ 8000388:      	bl	0x80005da <core::option::unwrap_failed::h50f902983f39afff> @ imm = #0x24e
+ 800038c:      	movw	r0, #0x15dc
+ 8000390:      	movt	r0, #0x800
+ 8000394:      	bl	0x80005da <core::option::unwrap_failed::h50f902983f39afff> @ imm = #0x242
+
+08000398 <_ZN13stm32f3xx_hal4gpio5gpioe84_$LT$impl$u20$stm32f3xx_hal..gpio..GpioExt$u20$for$u20$stm32f3..stm32f303..GPIOE$GT$5split17he8108d9b674af6efE>:
+ 8000398:      	movw	r0, #0x1028
+ 800039c:      	movt	r0, #0x4002
+ 80003a0:      	ldr	r1, [r0, #-20]
+ 80003a4:      	orr	r1, r1, #0x200000
+ 80003a8:      	str	r1, [r0, #-20]
+ 80003ac:      	ldr	r1, [r0]
+ 80003ae:      	orr	r1, r1, #0x200000
+ 80003b2:      	str	r1, [r0]
+ 80003b4:      	ldr	r1, [r0]
+ 80003b6:      	bic	r1, r1, #0x200000
+ 80003ba:      	str	r1, [r0]
+ 80003bc:      	bx	lr
+
+080003be <ResetTrampoline>:
+ 80003be:      	push	{r7, lr}
+ 80003c0:      	mov	r7, sp
+ 80003c2:      	bl	0x8000218 <main>        @ imm = #-0x1ae
+
+080003c6 <WWDG>:
+ 80003c6:      	b	0x80003c6 <WWDG>        @ imm = #-0x4
+
+080003c8 <__pre_init>:
+ 80003c8:      	bx	lr
+
+080003ca <<&T as core::fmt::Display>::fmt::h264eaf0c5b16844c>:
+ 80003ca:      	ldr	r0, [r0]
+ 80003cc:      	b.w	0x80005ee <<core::panic::panic_info::PanicInfo as core::fmt::Display>::fmt::h3779217bd8e77404> @ imm = #0x21e
+
+080003d0 <core::fmt::Write::write_char::h8e03f8be9128116a>:
+ 80003d0:      	push	{r7, lr}
+ 80003d2:      	mov	r7, sp
+ 80003d4:      	sub	sp, #0x8
+ 80003d6:      	movs	r2, #0x0
+ 80003d8:      	cmp	r1, #0x80
+ 80003da:      	str	r2, [sp, #0x4]
+ 80003dc:      	bhs	0x80003e6 <core::fmt::Write::write_char::h8e03f8be9128116a+0x16> @ imm = #0x6
+ 80003de:      	movs	r2, #0x1
+ 80003e0:      	strb.w	r1, [sp, #0x4]
+ 80003e4:      	b	0x800044a <core::fmt::Write::write_char::h8e03f8be9128116a+0x7a> @ imm = #0x62
+ 80003e6:      	movs	r2, #0x2
+ 80003e8:      	mov	r3, r1
+ 80003ea:      	bfi	r3, r2, #6, #26
+ 80003ee:      	cmp.w	r1, #0x800
+ 80003f2:      	bhs	0x8000404 <core::fmt::Write::write_char::h8e03f8be9128116a+0x34> @ imm = #0xe
+ 80003f4:      	strb.w	r3, [sp, #0x5]
+ 80003f8:      	movs	r3, #0xc0
+ 80003fa:      	orr.w	r1, r3, r1, lsr #6
+ 80003fe:      	strb.w	r1, [sp, #0x4]
+ 8000402:      	b	0x800044a <core::fmt::Write::write_char::h8e03f8be9128116a+0x7a> @ imm = #0x44
+ 8000404:      	cmp.w	r1, #0x10000
+ 8000408:      	bhs	0x8000426 <core::fmt::Write::write_char::h8e03f8be9128116a+0x56> @ imm = #0x1a
+ 800040a:      	strb.w	r3, [sp, #0x6]
+ 800040e:      	lsrs	r3, r1, #0x6
+ 8000410:      	bfi	r3, r2, #6, #26
+ 8000414:      	movs	r2, #0xe0
+ 8000416:      	orr.w	r1, r2, r1, lsr #12
+ 800041a:      	strb.w	r3, [sp, #0x5]
+ 800041e:      	strb.w	r1, [sp, #0x4]
+ 8000422:      	movs	r2, #0x3
+ 8000424:      	b	0x800044a <core::fmt::Write::write_char::h8e03f8be9128116a+0x7a> @ imm = #0x22
+ 8000426:      	strb.w	r3, [sp, #0x7]
+ 800042a:      	lsrs	r3, r1, #0x6
+ 800042c:      	bfi	r3, r2, #6, #26
+ 8000430:      	strb.w	r3, [sp, #0x6]
+ 8000434:      	lsrs	r3, r1, #0xc
+ 8000436:      	bfi	r3, r2, #6, #26
+ 800043a:      	movs	r2, #0xf0
+ 800043c:      	orr.w	r1, r2, r1, lsr #18
+ 8000440:      	strb.w	r3, [sp, #0x5]
+ 8000444:      	strb.w	r1, [sp, #0x4]
+ 8000448:      	movs	r2, #0x4
+ 800044a:      	ldr	r0, [r0]
+ 800044c:      	add	r1, sp, #0x4
+ 800044e:      	bl	0x80004c0 <cortex_m::itm::write_all::h249f86e30c81028e> @ imm = #0x6e
+ 8000452:      	movs	r0, #0x0
+ 8000454:      	add	sp, #0x8
+ 8000456:      	pop	{r7, pc}
+
+08000458 <core::fmt::Write::write_fmt::h9f3416715c0b8586>:
+ 8000458:      	mov	r2, r1
+ 800045a:      	movw	r1, #0x15fc
+ 800045e:      	movt	r1, #0x800
+ 8000462:      	b.w	0x80006ea <core::fmt::write::hd0203c5d2051aa66> @ imm = #0x284
+
+08000466 <<cortex_m::itm::Port as core::fmt::Write>::write_str::hc7b56f7b6608bae2>:
+ 8000466:      	push	{r7, lr}
+ 8000468:      	mov	r7, sp
+ 800046a:      	ldr	r0, [r0]
+ 800046c:      	bl	0x80004c0 <cortex_m::itm::write_all::h249f86e30c81028e> @ imm = #0x50
+ 8000470:      	movs	r0, #0x0
+ 8000472:      	pop	{r7, pc}
+
+08000474 <rust_begin_unwind>:
+ 8000474:      	push	{r7, lr}
+ 8000476:      	mov	r7, sp
+ 8000478:      	sub	sp, #0x28
+ 800047a:      	str	r0, [sp]
+ 800047c:      	bl	0x80005cc <__cpsid>     @ imm = #0x14c
+ 8000480:      	movs	r0, #0x0
+ 8000482:      	movw	r1, #0x15fc
+ 8000486:      	str	r0, [sp, #0x14]
+ 8000488:      	movs	r0, #0x2
+ 800048a:      	str	r0, [sp, #0x8]
+ 800048c:      	movw	r0, #0x1618
+ 8000490:      	movt	r0, #0x800
+ 8000494:      	add	r2, sp, #0x4
+ 8000496:      	str	r0, [sp, #0x4]
+ 8000498:      	movs	r0, #0x1
+ 800049a:      	str	r0, [sp, #0x10]
+ 800049c:      	add	r0, sp, #0x1c
+ 800049e:      	str	r0, [sp, #0xc]
+ 80004a0:      	movw	r0, #0x3cb
+ 80004a4:      	movt	r0, #0x800
+ 80004a8:      	movt	r1, #0x800
+ 80004ac:      	str	r0, [sp, #0x20]
+ 80004ae:      	mov	r0, sp
+ 80004b0:      	str	r0, [sp, #0x1c]
+ 80004b2:      	mov.w	r0, #0xe0000000
+ 80004b6:      	str	r0, [sp, #0x24]
+ 80004b8:      	add	r0, sp, #0x24
+ 80004ba:      	bl	0x80006ea <core::fmt::write::hd0203c5d2051aa66> @ imm = #0x22c
+ 80004be:      	b	0x80004be <rust_begin_unwind+0x4a> @ imm = #-0x4
+
+080004c0 <cortex_m::itm::write_all::h249f86e30c81028e>:
+ 80004c0:      	push	{r4, r5, r7, lr}
+ 80004c2:      	add	r7, sp, #0x8
+ 80004c4:      	cmp	r2, #0x0
+ 80004c6:      	beq.w	0x80005ca <cortex_m::itm::write_all::h249f86e30c81028e+0x10a> @ imm = #0x100
+ 80004ca:      	lsls	r3, r1, #0x1f
+ 80004cc:      	beq	0x80004f0 <cortex_m::itm::write_all::h249f86e30c81028e+0x30> @ imm = #0x20
+ 80004ce:      	ldr	r3, [r0]
+ 80004d0:      	lsls	r3, r3, #0x1f
+ 80004d2:      	bne	0x80004e8 <cortex_m::itm::write_all::h249f86e30c81028e+0x28> @ imm = #0x12
+ 80004d4:      	ldr	r3, [r0]
+ 80004d6:      	lsls	r3, r3, #0x1f
+ 80004d8:      	itt	eq
+ 80004da:      	ldreq	r3, [r0]
+ 80004dc:      	lslseq.w	r3, r3, #0x1f
+ 80004e0:      	bne	0x80004e8 <cortex_m::itm::write_all::h249f86e30c81028e+0x28> @ imm = #0x4
+ 80004e2:      	ldr	r3, [r0]
+ 80004e4:      	lsls	r3, r3, #0x1f
+ 80004e6:      	beq	0x80004ce <cortex_m::itm::write_all::h249f86e30c81028e+0xe> @ imm = #-0x1c
+ 80004e8:      	ldrb	r3, [r1], #1
+ 80004ec:      	subs	r2, #0x1
+ 80004ee:      	strb	r3, [r0]
+ 80004f0:      	and	r3, r1, #0x3
+ 80004f4:      	cmp	r3, #0x2
+ 80004f6:      	bne	0x800051e <cortex_m::itm::write_all::h249f86e30c81028e+0x5e> @ imm = #0x24
+ 80004f8:      	cmp	r2, #0x2
+ 80004fa:      	blo	0x80005a8 <cortex_m::itm::write_all::h249f86e30c81028e+0xe8> @ imm = #0xaa
+ 80004fc:      	ldr	r3, [r0]
+ 80004fe:      	lsls	r3, r3, #0x1f
+ 8000500:      	bne	0x8000516 <cortex_m::itm::write_all::h249f86e30c81028e+0x56> @ imm = #0x12
+ 8000502:      	ldr	r3, [r0]
+ 8000504:      	lsls	r3, r3, #0x1f
+ 8000506:      	itt	eq
+ 8000508:      	ldreq	r3, [r0]
+ 800050a:      	lslseq.w	r3, r3, #0x1f
+ 800050e:      	bne	0x8000516 <cortex_m::itm::write_all::h249f86e30c81028e+0x56> @ imm = #0x4
+ 8000510:      	ldr	r3, [r0]
+ 8000512:      	lsls	r3, r3, #0x1f
+ 8000514:      	beq	0x80004fc <cortex_m::itm::write_all::h249f86e30c81028e+0x3c> @ imm = #-0x1c
+ 8000516:      	ldrh	r3, [r1], #2
+ 800051a:      	subs	r2, #0x2
+ 800051c:      	strh	r3, [r0]
+ 800051e:      	cmp	r2, #0x0
+ 8000520:      	beq	0x80005ca <cortex_m::itm::write_all::h249f86e30c81028e+0x10a> @ imm = #0xa6
+ 8000522:      	bic	r12, r2, #0x3
+ 8000526:      	lsrs.w	lr, r2, #0x2
+ 800052a:      	beq	0x800055a <cortex_m::itm::write_all::h249f86e30c81028e+0x9a> @ imm = #0x2c
+ 800052c:      	movs	r3, #0x0
+ 800052e:      	mov	r4, r1
+ 8000530:      	b	0x800053e <cortex_m::itm::write_all::h249f86e30c81028e+0x7e> @ imm = #0xa
+ 8000532:      	ldr	r5, [r4], #4
+ 8000536:      	adds	r3, #0x1
+ 8000538:      	cmp	r3, lr
+ 800053a:      	str	r5, [r0]
+ 800053c:      	beq	0x800055a <cortex_m::itm::write_all::h249f86e30c81028e+0x9a> @ imm = #0x1a
+ 800053e:      	ldr	r5, [r0]
+ 8000540:      	lsls	r5, r5, #0x1f
+ 8000542:      	bne	0x8000532 <cortex_m::itm::write_all::h249f86e30c81028e+0x72> @ imm = #-0x14
+ 8000544:      	ldr	r5, [r0]
+ 8000546:      	lsls	r5, r5, #0x1f
+ 8000548:      	itt	eq
+ 800054a:      	ldreq	r5, [r0]
+ 800054c:      	lslseq.w	r5, r5, #0x1f
+ 8000550:      	bne	0x8000532 <cortex_m::itm::write_all::h249f86e30c81028e+0x72> @ imm = #-0x22
+ 8000552:      	ldr	r5, [r0]
+ 8000554:      	lsls	r5, r5, #0x1f
+ 8000556:      	beq	0x800053e <cortex_m::itm::write_all::h249f86e30c81028e+0x7e> @ imm = #-0x1c
+ 8000558:      	b	0x8000532 <cortex_m::itm::write_all::h249f86e30c81028e+0x72> @ imm = #-0x2a
+ 800055a:      	and	r2, r2, #0x3
+ 800055e:      	add	r1, r12
+ 8000560:      	cmp	r2, #0x2
+ 8000562:      	blo	0x8000586 <cortex_m::itm::write_all::h249f86e30c81028e+0xc6> @ imm = #0x20
+ 8000564:      	ldr	r3, [r0]
+ 8000566:      	lsls	r3, r3, #0x1f
+ 8000568:      	bne	0x800057e <cortex_m::itm::write_all::h249f86e30c81028e+0xbe> @ imm = #0x12
+ 800056a:      	ldr	r3, [r0]
+ 800056c:      	lsls	r3, r3, #0x1f
+ 800056e:      	itt	eq
+ 8000570:      	ldreq	r3, [r0]
+ 8000572:      	lslseq.w	r3, r3, #0x1f
+ 8000576:      	bne	0x800057e <cortex_m::itm::write_all::h249f86e30c81028e+0xbe> @ imm = #0x4
+ 8000578:      	ldr	r3, [r0]
+ 800057a:      	lsls	r3, r3, #0x1f
+ 800057c:      	beq	0x8000564 <cortex_m::itm::write_all::h249f86e30c81028e+0xa4> @ imm = #-0x1c
+ 800057e:      	ldrh	r3, [r1], #2
+ 8000582:      	subs	r2, #0x2
+ 8000584:      	strh	r3, [r0]
+ 8000586:      	cmp	r2, #0x1
+ 8000588:      	it	ne
+ 800058a:      	popne	{r4, r5, r7, pc}
+ 800058c:      	ldr	r2, [r0]
+ 800058e:      	lsls	r2, r2, #0x1f
+ 8000590:      	bne	0x80005c6 <cortex_m::itm::write_all::h249f86e30c81028e+0x106> @ imm = #0x32
+ 8000592:      	ldr	r2, [r0]
+ 8000594:      	lsls	r2, r2, #0x1f
+ 8000596:      	itt	eq
+ 8000598:      	ldreq	r2, [r0]
+ 800059a:      	lslseq.w	r2, r2, #0x1f
+ 800059e:      	bne	0x80005c6 <cortex_m::itm::write_all::h249f86e30c81028e+0x106> @ imm = #0x24
+ 80005a0:      	ldr	r2, [r0]
+ 80005a2:      	lsls	r2, r2, #0x1f
+ 80005a4:      	beq	0x800058c <cortex_m::itm::write_all::h249f86e30c81028e+0xcc> @ imm = #-0x1c
+ 80005a6:      	b	0x80005c6 <cortex_m::itm::write_all::h249f86e30c81028e+0x106> @ imm = #0x1c
+ 80005a8:      	cmp	r2, #0x1
+ 80005aa:      	bne	0x80005ca <cortex_m::itm::write_all::h249f86e30c81028e+0x10a> @ imm = #0x1c
+ 80005ac:      	ldr	r2, [r0]
+ 80005ae:      	lsls	r2, r2, #0x1f
+ 80005b0:      	bne	0x80005c6 <cortex_m::itm::write_all::h249f86e30c81028e+0x106> @ imm = #0x12
+ 80005b2:      	ldr	r2, [r0]
+ 80005b4:      	lsls	r2, r2, #0x1f
+ 80005b6:      	itt	eq
+ 80005b8:      	ldreq	r2, [r0]
+ 80005ba:      	lslseq.w	r2, r2, #0x1f
+ 80005be:      	bne	0x80005c6 <cortex_m::itm::write_all::h249f86e30c81028e+0x106> @ imm = #0x4
+ 80005c0:      	ldr	r2, [r0]
+ 80005c2:      	lsls	r2, r2, #0x1f
+ 80005c4:      	beq	0x80005ac <cortex_m::itm::write_all::h249f86e30c81028e+0xec> @ imm = #-0x1c
+ 80005c6:      	ldrb	r1, [r1]
+ 80005c8:      	strb	r1, [r0]
+ 80005ca:      	pop	{r4, r5, r7, pc}
+
+080005cc <__cpsid>:
+ 80005cc:      	cpsid i
+ 80005ce:      	bx	lr
+
+080005d0 <__cpsie>:
+ 80005d0:      	cpsie i
+ 80005d2:      	bx	lr
+
+080005d4 <__primask_r>:
+ 80005d4:      	mrs	r0, primask
+ 80005d8:      	bx	lr
+
+080005da <core::option::unwrap_failed::h50f902983f39afff>:
+ 80005da:      	push	{r7, lr}
+ 80005dc:      	mov	r7, sp
+ 80005de:      	mov	r2, r0
+ 80005e0:      	movw	r0, #0x1629
+ 80005e4:      	movt	r0, #0x800
+ 80005e8:      	movs	r1, #0x2b
+ 80005ea:      	bl	0x80006c4 <core::panicking::panic::hb7da25e41ead6f4c> @ imm = #0xd6
+
+080005ee <<core::panic::panic_info::PanicInfo as core::fmt::Display>::fmt::h3779217bd8e77404>:
+ 80005ee:      	push	{r4, r5, r6, r7, lr}
+ 80005f0:      	add	r7, sp, #0xc
+ 80005f2:      	push.w	{r8, r9, r10, r11}
+ 80005f6:      	sub	sp, #0x34
+ 80005f8:      	ldrd	r11, r10, [r1, #28]
+ 80005fc:      	movw	r1, #0x166c
+ 8000600:      	ldr.w	r6, [r10, #0xc]
+ 8000604:      	mov	r9, r0
+ 8000606:      	movt	r1, #0x800
+ 800060a:      	movs	r2, #0xc
+ 800060c:      	mov	r0, r11
+ 800060e:      	blx	r6
+ 8000610:      	cbz	r0, 0x800061c <<core::panic::panic_info::PanicInfo as core::fmt::Display>::fmt::h3779217bd8e77404+0x2e> @ imm = #0x8
+ 8000612:      	movs	r0, #0x1
+ 8000614:      	add	sp, #0x34
+ 8000616:      	pop.w	{r8, r9, r10, r11}
+ 800061a:      	pop	{r4, r5, r6, r7, pc}
+ 800061c:      	movw	r2, #0x1654
+ 8000620:      	movs	r1, #0x0
+ 8000622:      	ldr.w	r0, [r9, #0x4]
+ 8000626:      	movt	r2, #0x800
+ 800062a:      	str	r1, [sp, #0x14]
+ 800062c:      	movs	r1, #0x3
+ 800062e:      	str	r2, [sp, #0x4]
+ 8000630:      	add.w	r2, r0, #0xc
+ 8000634:      	str	r1, [sp, #0x8]
+ 8000636:      	add.w	r8, sp, #0x1c
+ 800063a:      	str	r1, [sp, #0x10]
+ 800063c:      	movw	r1, #0x124d
+ 8000640:      	movt	r1, #0x800
+ 8000644:      	str.w	r8, [sp, #0xc]
+ 8000648:      	strd	r1, r2, [sp, #40]
+ 800064c:      	add	r2, sp, #0x4
+ 800064e:      	str	r1, [sp, #0x30]
+ 8000650:      	add.w	r1, r0, #0x8
+ 8000654:      	str	r1, [sp, #0x24]
+ 8000656:      	movw	r1, #0x133b
+ 800065a:      	movt	r1, #0x800
+ 800065e:      	strd	r0, r1, [sp, #28]
+ 8000662:      	mov	r0, r11
+ 8000664:      	mov	r1, r10
+ 8000666:      	bl	0x80006ea <core::fmt::write::hd0203c5d2051aa66> @ imm = #0x80
+ 800066a:      	cbz	r0, 0x8000676 <<core::panic::panic_info::PanicInfo as core::fmt::Display>::fmt::h3779217bd8e77404+0x88> @ imm = #0x8
+ 800066c:      	movs	r0, #0x1
+ 800066e:      	add	sp, #0x34
+ 8000670:      	pop.w	{r8, r9, r10, r11}
+ 8000674:      	pop	{r4, r5, r6, r7, pc}
+ 8000676:      	movw	r1, #0x1678
+ 800067a:      	mov	r0, r11
+ 800067c:      	movt	r1, #0x800
+ 8000680:      	movs	r2, #0x2
+ 8000682:      	blx	r6
+ 8000684:      	cbz	r0, 0x8000690 <<core::panic::panic_info::PanicInfo as core::fmt::Display>::fmt::h3779217bd8e77404+0xa2> @ imm = #0x8
+ 8000686:      	movs	r0, #0x1
+ 8000688:      	add	sp, #0x34
+ 800068a:      	pop.w	{r8, r9, r10, r11}
+ 800068e:      	pop	{r4, r5, r6, r7, pc}
+ 8000690:      	ldr.w	r12, [r9]
+ 8000694:      	mov	r1, r8
+ 8000696:      	ldm.w	r12, {r0, r2, r3, r4, r5, r6}
+ 800069a:      	stm	r1!, {r0, r2, r3, r4, r5, r6}
+ 800069c:      	mov	r0, r11
+ 800069e:      	mov	r1, r10
+ 80006a0:      	mov	r2, r8
+ 80006a2:      	bl	0x80006ea <core::fmt::write::hd0203c5d2051aa66> @ imm = #0x44
+ 80006a6:      	add	sp, #0x34
+ 80006a8:      	pop.w	{r8, r9, r10, r11}
+ 80006ac:      	pop	{r4, r5, r6, r7, pc}
+
+080006ae <core::panicking::panic_fmt::he614eca46fdfef54>:
+ 80006ae:      	push	{r7, lr}
+ 80006b0:      	mov	r7, sp
+ 80006b2:      	sub	sp, #0x10
+ 80006b4:      	strd	r0, r1, [sp, #4]
+ 80006b8:      	add	r0, sp, #0x4
+ 80006ba:      	movs	r2, #0x1
+ 80006bc:      	strh.w	r2, [sp, #0xc]
+ 80006c0:      	bl	0x8000474 <rust_begin_unwind> @ imm = #-0x250
+
+080006c4 <core::panicking::panic::hb7da25e41ead6f4c>:
+ 80006c4:      	push	{r7, lr}
+ 80006c6:      	mov	r7, sp
+ 80006c8:      	sub	sp, #0x20
+ 80006ca:      	mov	r12, r2
+ 80006cc:      	movs	r2, #0x1
+ 80006ce:      	str	r2, [sp, #0x4]
+ 80006d0:      	add	r2, sp, #0x18
+ 80006d2:      	movs	r3, #0x0
+ 80006d4:      	strd	r0, r1, [sp, #24]
+ 80006d8:      	str	r2, [sp]
+ 80006da:      	movs	r2, #0x4
+ 80006dc:      	mov	r0, sp
+ 80006de:      	mov	r1, r12
+ 80006e0:      	str	r3, [sp, #0x10]
+ 80006e2:      	str	r3, [sp, #0xc]
+ 80006e4:      	str	r2, [sp, #0x8]
+ 80006e6:      	bl	0x80006ae <core::panicking::panic_fmt::he614eca46fdfef54> @ imm = #-0x3c
+
+080006ea <core::fmt::write::hd0203c5d2051aa66>:
+ 80006ea:      	push	{r4, r5, r6, r7, lr}
+ 80006ec:      	add	r7, sp, #0xc
+ 80006ee:      	push.w	{r8, r9, r10, r11}
+ 80006f2:      	sub	sp, #0x34
+ 80006f4:      	ldr	r6, [r2, #0x10]
+ 80006f6:      	strd	r0, r1, [sp, #44]
+ 80006fa:      	movs	r0, #0x3
+ 80006fc:      	strb.w	r0, [sp, #0x28]
+ 8000700:      	movs	r0, #0x0
+ 8000702:      	movs	r1, #0x20
+ 8000704:      	cmp	r6, #0x0
+ 8000706:      	str	r0, [sp, #0x24]
+ 8000708:      	str	r1, [sp, #0x20]
+ 800070a:      	str	r0, [sp, #0x18]
+ 800070c:      	str	r0, [sp, #0x10]
+ 800070e:      	beq	0x80007e4 <core::fmt::write::hd0203c5d2051aa66+0xfa> @ imm = #0xd2
+ 8000710:      	ldr	r0, [r2, #0x14]
+ 8000712:      	cmp	r0, #0x0
+ 8000714:      	beq.w	0x800083a <core::fmt::write::hd0203c5d2051aa66+0x150> @ imm = #0x122
+ 8000718:      	ldr.w	r10, [r2]
+ 800071c:      	lsls	r1, r0, #0x5
+ 800071e:      	ldr.w	r11, [r2, #0x8]
+ 8000722:      	subs	r0, #0x1
+ 8000724:      	bic	r0, r0, #0xf8000000
+ 8000728:      	mov.w	r8, #0x0
+ 800072c:      	mov.w	r9, #0x0
+ 8000730:      	adds	r0, #0x1
+ 8000732:      	str	r2, [sp, #0x8]
+ 8000734:      	str	r1, [sp, #0xc]
+ 8000736:      	str	r0, [sp, #0x4]
+ 8000738:      	add.w	r1, r10, r9
+ 800073c:      	ldr	r2, [r1, #0x4]
+ 800073e:      	cbz	r2, 0x8000750 <core::fmt::write::hd0203c5d2051aa66+0x66> @ imm = #0xe
+ 8000740:      	ldrd	r0, r3, [sp, #44]
+ 8000744:      	ldr	r1, [r1]
+ 8000746:      	ldr	r3, [r3, #0xc]
+ 8000748:      	blx	r3
+ 800074a:      	cmp	r0, #0x0
+ 800074c:      	bne.w	0x800085a <core::fmt::write::hd0203c5d2051aa66+0x170> @ imm = #0x10a
+ 8000750:      	add.w	r0, r6, r8
+ 8000754:      	ldr	r3, [r0, #0x10]
+ 8000756:      	add.w	r0, r6, r9, lsl #2
+ 800075a:      	ldrd	r2, r1, [r0, #8]
+ 800075e:      	ldrb	r5, [r0, #0x1c]
+ 8000760:      	ldr	r4, [r0, #0x18]
+ 8000762:      	str	r3, [sp, #0x20]
+ 8000764:      	strb.w	r5, [sp, #0x28]
+ 8000768:      	str	r4, [sp, #0x24]
+ 800076a:      	cbz	r2, 0x800078c <core::fmt::write::hd0203c5d2051aa66+0xa2> @ imm = #0x1e
+ 800076c:      	cmp	r2, #0x1
+ 800076e:      	bne	0x8000776 <core::fmt::write::hd0203c5d2051aa66+0x8c> @ imm = #0x4
+ 8000770:      	ldr.w	r2, [r11, r1, lsl #3]
+ 8000774:      	cbz	r2, 0x8000786 <core::fmt::write::hd0203c5d2051aa66+0x9c> @ imm = #0xe
+ 8000776:      	movs	r2, #0x0
+ 8000778:      	ldr.w	r3, [r6, r8]
+ 800077c:      	strd	r2, r1, [sp, #16]
+ 8000780:      	cmp	r3, #0x2
+ 8000782:      	bne	0x800079a <core::fmt::write::hd0203c5d2051aa66+0xb0> @ imm = #0x14
+ 8000784:      	b	0x80007a6 <core::fmt::write::hd0203c5d2051aa66+0xbc> @ imm = #0x1e
+ 8000786:      	add.w	r1, r11, r1, lsl #3
+ 800078a:      	ldr	r1, [r1, #0x4]
+ 800078c:      	movs	r2, #0x1
+ 800078e:      	ldr.w	r3, [r6, r8]
+ 8000792:      	strd	r2, r1, [sp, #16]
+ 8000796:      	cmp	r3, #0x2
+ 8000798:      	beq	0x80007a6 <core::fmt::write::hd0203c5d2051aa66+0xbc> @ imm = #0xa
+ 800079a:      	ldr	r1, [r0, #0x4]
+ 800079c:      	cmp	r3, #0x1
+ 800079e:      	bne	0x80007b0 <core::fmt::write::hd0203c5d2051aa66+0xc6> @ imm = #0xe
+ 80007a0:      	ldr.w	r2, [r11, r1, lsl #3]
+ 80007a4:      	cbz	r2, 0x80007aa <core::fmt::write::hd0203c5d2051aa66+0xc0> @ imm = #0x2
+ 80007a6:      	movs	r2, #0x0
+ 80007a8:      	b	0x80007b2 <core::fmt::write::hd0203c5d2051aa66+0xc8> @ imm = #0x6
+ 80007aa:      	add.w	r1, r11, r1, lsl #3
+ 80007ae:      	ldr	r1, [r1, #0x4]
+ 80007b0:      	movs	r2, #0x1
+ 80007b2:      	ldr	r3, [r0, #0x14]
+ 80007b4:      	str	r1, [sp, #0x1c]
+ 80007b6:      	str	r2, [sp, #0x18]
+ 80007b8:      	add.w	r1, r11, r3, lsl #3
+ 80007bc:      	ldr.w	r0, [r11, r3, lsl #3]
+ 80007c0:      	ldr	r3, [r1, #0x4]
+ 80007c2:      	add	r1, sp, #0x10
+ 80007c4:      	blx	r3
+ 80007c6:      	cmp	r0, #0x0
+ 80007c8:      	bne	0x800085a <core::fmt::write::hd0203c5d2051aa66+0x170> @ imm = #0x8e
+ 80007ca:      	ldr	r0, [sp, #0xc]
+ 80007cc:      	add.w	r8, r8, #0x20
+ 80007d0:      	add.w	r9, r9, #0x8
+ 80007d4:      	cmp	r0, r8
+ 80007d6:      	bne	0x8000738 <core::fmt::write::hd0203c5d2051aa66+0x4e> @ imm = #-0xa2
+ 80007d8:      	ldrd	r10, r2, [sp, #4]
+ 80007dc:      	ldr	r0, [r2, #0x4]
+ 80007de:      	cmp	r10, r0
+ 80007e0:      	blo	0x8000844 <core::fmt::write::hd0203c5d2051aa66+0x15a> @ imm = #0x60
+ 80007e2:      	b	0x8000864 <core::fmt::write::hd0203c5d2051aa66+0x17a> @ imm = #0x7e
+ 80007e4:      	ldr	r0, [r2, #0xc]
+ 80007e6:      	cbz	r0, 0x800083a <core::fmt::write::hd0203c5d2051aa66+0x150> @ imm = #0x50
+ 80007e8:      	ldr	r4, [r2, #0x8]
+ 80007ea:      	add.w	r8, sp, #0x10
+ 80007ee:      	ldr.w	r11, [r2]
+ 80007f2:      	movs	r6, #0x0
+ 80007f4:      	add.w	r9, r4, r0, lsl #3
+ 80007f8:      	subs	r0, #0x1
+ 80007fa:      	bic	r0, r0, #0xe0000000
+ 80007fe:      	str	r2, [sp, #0x8]
+ 8000800:      	add.w	r10, r0, #0x1
+ 8000804:      	add.w	r1, r11, r6, lsl #3
+ 8000808:      	ldr	r2, [r1, #0x4]
+ 800080a:      	cbz	r2, 0x8000818 <core::fmt::write::hd0203c5d2051aa66+0x12e> @ imm = #0xa
+ 800080c:      	ldrd	r0, r3, [sp, #44]
+ 8000810:      	ldr	r1, [r1]
+ 8000812:      	ldr	r3, [r3, #0xc]
+ 8000814:      	blx	r3
+ 8000816:      	cbnz	r0, 0x800085a <core::fmt::write::hd0203c5d2051aa66+0x170> @ imm = #0x40
+ 8000818:      	add.w	r5, r4, r6, lsl #3
+ 800081c:      	mov	r1, r8
+ 800081e:      	ldrd	r0, r2, [r5]
+ 8000822:      	blx	r2
+ 8000824:      	cbnz	r0, 0x800085a <core::fmt::write::hd0203c5d2051aa66+0x170> @ imm = #0x32
+ 8000826:      	add.w	r0, r5, #0x8
+ 800082a:      	adds	r6, #0x1
+ 800082c:      	cmp	r0, r9
+ 800082e:      	bne	0x8000804 <core::fmt::write::hd0203c5d2051aa66+0x11a> @ imm = #-0x2e
+ 8000830:      	ldr	r2, [sp, #0x8]
+ 8000832:      	ldr	r0, [r2, #0x4]
+ 8000834:      	cmp	r10, r0
+ 8000836:      	blo	0x8000844 <core::fmt::write::hd0203c5d2051aa66+0x15a> @ imm = #0xa
+ 8000838:      	b	0x8000864 <core::fmt::write::hd0203c5d2051aa66+0x17a> @ imm = #0x28
+ 800083a:      	mov.w	r10, #0x0
+ 800083e:      	ldr	r0, [r2, #0x4]
+ 8000840:      	cmp	r10, r0
+ 8000842:      	bhs	0x8000864 <core::fmt::write::hd0203c5d2051aa66+0x17a> @ imm = #0x1e
+ 8000844:      	ldr	r2, [r2]
+ 8000846:      	ldrd	r0, r1, [sp, #44]
+ 800084a:      	ldr	r3, [r1, #0xc]
+ 800084c:      	ldr.w	r1, [r2, r10, lsl #3]
+ 8000850:      	add.w	r2, r2, r10, lsl #3
+ 8000854:      	ldr	r2, [r2, #0x4]
+ 8000856:      	blx	r3
+ 8000858:      	cbz	r0, 0x8000864 <core::fmt::write::hd0203c5d2051aa66+0x17a> @ imm = #0x8
+ 800085a:      	movs	r0, #0x1
+ 800085c:      	add	sp, #0x34
+ 800085e:      	pop.w	{r8, r9, r10, r11}
+ 8000862:      	pop	{r4, r5, r6, r7, pc}
+ 8000864:      	movs	r0, #0x0
+ 8000866:      	add	sp, #0x34
+ 8000868:      	pop.w	{r8, r9, r10, r11}
+ 800086c:      	pop	{r4, r5, r6, r7, pc}
+
+0800086e <core::fmt::Formatter::pad_integral::hc0fd9b39f0f8d138>:
+ 800086e:      	push	{r4, r5, r6, r7, lr}
+ 8000870:      	add	r7, sp, #0xc
+ 8000872:      	push.w	{r8, r9, r10, r11}
+ 8000876:      	sub	sp, #0x1c
+ 8000878:      	ldr.w	r9, [r7, #0xc]
+ 800087c:      	mov	r4, r3
+ 800087e:      	mov	r5, r2
+ 8000880:      	cmp	r1, #0x0
+ 8000882:      	beq	0x8000922 <core::fmt::Formatter::pad_integral::hc0fd9b39f0f8d138+0xb4> @ imm = #0x9c
+ 8000884:      	ldr.w	r11, [r0, #0x14]
+ 8000888:      	movs	r2, #0x2b
+ 800088a:      	ands	r1, r11, #0x1
+ 800088e:      	it	eq
+ 8000890:      	moveq.w	r2, #0x110000
+ 8000894:      	add.w	r10, r1, r9
+ 8000898:      	str	r2, [sp, #0x18]
+ 800089a:      	ldr.w	r8, [r7, #0x8]
+ 800089e:      	lsls.w	r1, r11, #0x1d
+ 80008a2:      	bpl	0x8000938 <core::fmt::Formatter::pad_integral::hc0fd9b39f0f8d138+0xca> @ imm = #0x92
+ 80008a4:      	cmp	r4, #0x10
+ 80008a6:      	bhs	0x800095e <core::fmt::Formatter::pad_integral::hc0fd9b39f0f8d138+0xf0> @ imm = #0xb4
+ 80008a8:      	cmp	r4, #0x0
+ 80008aa:      	beq	0x8000976 <core::fmt::Formatter::pad_integral::hc0fd9b39f0f8d138+0x108> @ imm = #0xc8
+ 80008ac:      	and	r12, r4, #0x3
+ 80008b0:      	lsrs	r2, r4, #0x2
+ 80008b2:      	mov.w	r1, #0x0
+ 80008b6:      	beq	0x800097a <core::fmt::Formatter::pad_integral::hc0fd9b39f0f8d138+0x10c> @ imm = #0xc0
+ 80008b8:      	and	r2, r2, #0x3
+ 80008bc:      	str.w	r8, [sp, #0x10]
+ 80008c0:      	add.w	r8, r5, #0x1
+ 80008c4:      	strd	r4, r9, [sp, #8]
+ 80008c8:      	sub.w	lr, r1, r2, lsl #2
+ 80008cc:      	mvn	r2, #0x3
+ 80008d0:      	str	r5, [sp, #0x14]
+ 80008d2:      	add.w	r5, r8, r2
+ 80008d6:      	adds	r2, #0x4
+ 80008d8:      	ldrsb.w	r3, [r5, #0x3]
+ 80008dc:      	ldrsb.w	r4, [r5, #0x6]
+ 80008e0:      	ldrsb.w	r6, [r5, #0x5]
+ 80008e4:      	cmn.w	r3, #0x41
+ 80008e8:      	ldrsb.w	r5, [r5, #0x4]
+ 80008ec:      	it	gt
+ 80008ee:      	addgt	r1, #0x1
+ 80008f0:      	add.w	r3, lr, r2
+ 80008f4:      	cmn.w	r5, #0x41
+ 80008f8:      	it	gt
+ 80008fa:      	addgt	r1, #0x1
+ 80008fc:      	cmn.w	r6, #0x41
+ 8000900:      	it	gt
+ 8000902:      	addgt	r1, #0x1
+ 8000904:      	cmn.w	r4, #0x41
+ 8000908:      	it	gt
+ 800090a:      	addgt	r1, #0x1
+ 800090c:      	adds	r3, #0x4
+ 800090e:      	bne	0x80008d2 <core::fmt::Formatter::pad_integral::hc0fd9b39f0f8d138+0x64> @ imm = #-0x40
+ 8000910:      	ldrd	r8, r5, [sp, #16]
+ 8000914:      	adds	r2, #0x4
+ 8000916:      	ldrd	r4, r9, [sp, #8]
+ 800091a:      	cmp.w	r12, #0x0
+ 800091e:      	bne	0x8000982 <core::fmt::Formatter::pad_integral::hc0fd9b39f0f8d138+0x114> @ imm = #0x60
+ 8000920:      	b	0x80009b2 <core::fmt::Formatter::pad_integral::hc0fd9b39f0f8d138+0x144> @ imm = #0x8e
+ 8000922:      	movs	r1, #0x2d
+ 8000924:      	ldr.w	r11, [r0, #0x14]
+ 8000928:      	add.w	r10, r9, #0x1
+ 800092c:      	str	r1, [sp, #0x18]
+ 800092e:      	ldr.w	r8, [r7, #0x8]
+ 8000932:      	lsls.w	r1, r11, #0x1d
+ 8000936:      	bmi	0x80008a4 <core::fmt::Formatter::pad_integral::hc0fd9b39f0f8d138+0x36> @ imm = #-0x96
+ 8000938:      	movs	r5, #0x0
+ 800093a:      	ldr	r1, [r0]
+ 800093c:      	cbnz	r1, 0x80009ba <core::fmt::Formatter::pad_integral::hc0fd9b39f0f8d138+0x14c> @ imm = #0x7a
+ 800093e:      	mov	r1, r4
+ 8000940:      	ldrd	r4, r6, [r0, #28]
+ 8000944:      	str	r1, [sp]
+ 8000946:      	mov	r1, r6
+ 8000948:      	ldr	r2, [sp, #0x18]
+ 800094a:      	mov	r3, r5
+ 800094c:      	mov	r0, r4
+ 800094e:      	bl	0x8000b2e <core::fmt::Formatter::pad_integral::write_prefix::hf57831bac5366b3b> @ imm = #0x1dc
+ 8000952:      	cbz	r0, 0x800096e <core::fmt::Formatter::pad_integral::hc0fd9b39f0f8d138+0x100> @ imm = #0x18
+ 8000954:      	movs	r0, #0x1
+ 8000956:      	add	sp, #0x1c
+ 8000958:      	pop.w	{r8, r9, r10, r11}
+ 800095c:      	pop	{r4, r5, r6, r7, pc}
+ 800095e:      	mov	r6, r0
+ 8000960:      	mov	r0, r5
+ 8000962:      	mov	r1, r4
+ 8000964:      	bl	0x8000d76 <core::str::count::do_count_chars::h5e415257fc3b70b7> @ imm = #0x40e
+ 8000968:      	mov	r1, r0
+ 800096a:      	mov	r0, r6
+ 800096c:      	b	0x80009b2 <core::fmt::Formatter::pad_integral::hc0fd9b39f0f8d138+0x144> @ imm = #0x42
+ 800096e:      	ldr	r3, [r6, #0xc]
+ 8000970:      	mov	r0, r4
+ 8000972:      	mov	r1, r8
+ 8000974:      	b	0x8000a66 <core::fmt::Formatter::pad_integral::hc0fd9b39f0f8d138+0x1f8> @ imm = #0xee
+ 8000976:      	movs	r1, #0x0
+ 8000978:      	b	0x80009b2 <core::fmt::Formatter::pad_integral::hc0fd9b39f0f8d138+0x144> @ imm = #0x36
+ 800097a:      	movs	r2, #0x0
+ 800097c:      	cmp.w	r12, #0x0
+ 8000980:      	beq	0x80009b2 <core::fmt::Formatter::pad_integral::hc0fd9b39f0f8d138+0x144> @ imm = #0x2e
+ 8000982:      	ldrsb	r3, [r5, r2]
+ 8000984:      	cmn.w	r3, #0x41
+ 8000988:      	it	gt
+ 800098a:      	addgt	r1, #0x1
+ 800098c:      	cmp.w	r12, #0x1
+ 8000990:      	beq	0x80009b2 <core::fmt::Formatter::pad_integral::hc0fd9b39f0f8d138+0x144> @ imm = #0x1e
+ 8000992:      	add	r2, r5
+ 8000994:      	ldrsb.w	r3, [r2, #0x1]
+ 8000998:      	cmn.w	r3, #0x41
+ 800099c:      	it	gt
+ 800099e:      	addgt	r1, #0x1
+ 80009a0:      	cmp.w	r12, #0x2
+ 80009a4:      	beq	0x80009b2 <core::fmt::Formatter::pad_integral::hc0fd9b39f0f8d138+0x144> @ imm = #0xa
+ 80009a6:      	ldrsb.w	r2, [r2, #0x2]
+ 80009aa:      	cmn.w	r2, #0x41
+ 80009ae:      	it	gt
+ 80009b0:      	addgt	r1, #0x1
+ 80009b2:      	add	r10, r1
+ 80009b4:      	ldr	r1, [r0]
+ 80009b6:      	cmp	r1, #0x0
+ 80009b8:      	beq	0x800093e <core::fmt::Formatter::pad_integral::hc0fd9b39f0f8d138+0xd0> @ imm = #-0x7e
+ 80009ba:      	strd	r8, r5, [sp, #16]
+ 80009be:      	ldr.w	r8, [r0, #0x4]
+ 80009c2:      	cmp	r8, r10
+ 80009c4:      	bls	0x80009ec <core::fmt::Formatter::pad_integral::hc0fd9b39f0f8d138+0x17e> @ imm = #0x24
+ 80009c6:      	lsls.w	r1, r11, #0x1c
+ 80009ca:      	bmi	0x8000a0c <core::fmt::Formatter::pad_integral::hc0fd9b39f0f8d138+0x19e> @ imm = #0x3e
+ 80009cc:      	ldrb	r1, [r0, #0x18]
+ 80009ce:      	sub.w	r2, r8, r10
+ 80009d2:      	mov	r11, r4
+ 80009d4:      	mov	r10, r9
+ 80009d6:      	cmp	r1, #0x3
+ 80009d8:      	it	eq
+ 80009da:      	moveq	r1, #0x1
+ 80009dc:      	cmp	r1, #0x0
+ 80009de:      	beq	0x8000a74 <core::fmt::Formatter::pad_integral::hc0fd9b39f0f8d138+0x206> @ imm = #0x92
+ 80009e0:      	cmp	r1, #0x1
+ 80009e2:      	bne	0x8000a78 <core::fmt::Formatter::pad_integral::hc0fd9b39f0f8d138+0x20a> @ imm = #0x92
+ 80009e4:      	mov	r1, r2
+ 80009e6:      	mov.w	r9, #0x0
+ 80009ea:      	b	0x8000a80 <core::fmt::Formatter::pad_integral::hc0fd9b39f0f8d138+0x212> @ imm = #0x92
+ 80009ec:      	mov	r1, r4
+ 80009ee:      	ldrd	r4, r6, [r0, #28]
+ 80009f2:      	str	r1, [sp]
+ 80009f4:      	mov	r1, r6
+ 80009f6:      	ldrd	r3, r2, [sp, #20]
+ 80009fa:      	mov	r0, r4
+ 80009fc:      	bl	0x8000b2e <core::fmt::Formatter::pad_integral::write_prefix::hf57831bac5366b3b> @ imm = #0x12e
+ 8000a00:      	cbz	r0, 0x8000a60 <core::fmt::Formatter::pad_integral::hc0fd9b39f0f8d138+0x1f2> @ imm = #0x5c
+ 8000a02:      	movs	r0, #0x1
+ 8000a04:      	add	sp, #0x1c
+ 8000a06:      	pop.w	{r8, r9, r10, r11}
+ 8000a0a:      	pop	{r4, r5, r6, r7, pc}
+ 8000a0c:      	movs	r1, #0x30
+ 8000a0e:      	ldr.w	r11, [r0, #0x10]
+ 8000a12:      	mov	r2, r4
+ 8000a14:      	str	r1, [r0, #0x10]
+ 8000a16:      	movs	r1, #0x1
+ 8000a18:      	ldrb	r5, [r0, #0x18]
+ 8000a1a:      	ldrd	r4, r6, [r0, #28]
+ 8000a1e:      	strb	r1, [r0, #0x18]
+ 8000a20:      	mov	r1, r6
+ 8000a22:      	str	r0, [sp, #0xc]
+ 8000a24:      	str	r2, [sp]
+ 8000a26:      	mov	r0, r4
+ 8000a28:      	ldrd	r3, r2, [sp, #20]
+ 8000a2c:      	bl	0x8000b2e <core::fmt::Formatter::pad_integral::write_prefix::hf57831bac5366b3b> @ imm = #0xfe
+ 8000a30:      	mov	r1, r0
+ 8000a32:      	movs	r0, #0x1
+ 8000a34:      	cmp	r1, #0x0
+ 8000a36:      	bne.w	0x8000956 <core::fmt::Formatter::pad_integral::hc0fd9b39f0f8d138+0xe8> @ imm = #-0xe4
+ 8000a3a:      	str	r5, [sp, #0x18]
+ 8000a3c:      	sub.w	r0, r8, r10
+ 8000a40:      	ldr.w	r8, [sp, #0x10]
+ 8000a44:      	adds	r5, r0, #0x1
+ 8000a46:      	subs	r5, #0x1
+ 8000a48:      	beq	0x8000ac0 <core::fmt::Formatter::pad_integral::hc0fd9b39f0f8d138+0x252> @ imm = #0x74
+ 8000a4a:      	ldr	r2, [r6, #0x10]
+ 8000a4c:      	mov	r0, r4
+ 8000a4e:      	movs	r1, #0x30
+ 8000a50:      	blx	r2
+ 8000a52:      	cmp	r0, #0x0
+ 8000a54:      	beq	0x8000a46 <core::fmt::Formatter::pad_integral::hc0fd9b39f0f8d138+0x1d8> @ imm = #-0x12
+ 8000a56:      	movs	r0, #0x1
+ 8000a58:      	add	sp, #0x1c
+ 8000a5a:      	pop.w	{r8, r9, r10, r11}
+ 8000a5e:      	pop	{r4, r5, r6, r7, pc}
+ 8000a60:      	ldr	r3, [r6, #0xc]
+ 8000a62:      	mov	r0, r4
+ 8000a64:      	ldr	r1, [sp, #0x10]
+ 8000a66:      	mov	r2, r9
+ 8000a68:      	add	sp, #0x1c
+ 8000a6a:      	pop.w	{r8, r9, r10, r11}
+ 8000a6e:      	pop.w	{r4, r5, r6, r7, lr}
+ 8000a72:      	bx	r3
+ 8000a74:      	mov	r9, r2
+ 8000a76:      	b	0x8000a80 <core::fmt::Formatter::pad_integral::hc0fd9b39f0f8d138+0x212> @ imm = #0x6
+ 8000a78:      	lsrs	r1, r2, #0x1
+ 8000a7a:      	adds	r2, #0x1
+ 8000a7c:      	lsr.w	r9, r2, #0x1
+ 8000a80:      	ldr	r6, [r0, #0x10]
+ 8000a82:      	adds	r5, r1, #0x1
+ 8000a84:      	ldrd	r4, r8, [r0, #28]
+ 8000a88:      	subs	r5, #0x1
+ 8000a8a:      	beq	0x8000aa4 <core::fmt::Formatter::pad_integral::hc0fd9b39f0f8d138+0x236> @ imm = #0x16
+ 8000a8c:      	ldr.w	r2, [r8, #0x10]
+ 8000a90:      	mov	r0, r4
+ 8000a92:      	mov	r1, r6
+ 8000a94:      	blx	r2
+ 8000a96:      	cmp	r0, #0x0
+ 8000a98:      	beq	0x8000a88 <core::fmt::Formatter::pad_integral::hc0fd9b39f0f8d138+0x21a> @ imm = #-0x14
+ 8000a9a:      	movs	r0, #0x1
+ 8000a9c:      	add	sp, #0x1c
+ 8000a9e:      	pop.w	{r8, r9, r10, r11}
+ 8000aa2:      	pop	{r4, r5, r6, r7, pc}
+ 8000aa4:      	str.w	r11, [sp]
+ 8000aa8:      	mov	r0, r4
+ 8000aaa:      	ldrd	r3, r2, [sp, #20]
+ 8000aae:      	mov	r1, r8
+ 8000ab0:      	bl	0x8000b2e <core::fmt::Formatter::pad_integral::write_prefix::hf57831bac5366b3b> @ imm = #0x7a
+ 8000ab4:      	cbz	r0, 0x8000ad6 <core::fmt::Formatter::pad_integral::hc0fd9b39f0f8d138+0x268> @ imm = #0x1e
+ 8000ab6:      	movs	r0, #0x1
+ 8000ab8:      	add	sp, #0x1c
+ 8000aba:      	pop.w	{r8, r9, r10, r11}
+ 8000abe:      	pop	{r4, r5, r6, r7, pc}
+ 8000ac0:      	ldr	r3, [r6, #0xc]
+ 8000ac2:      	mov	r0, r4
+ 8000ac4:      	mov	r1, r8
+ 8000ac6:      	mov	r2, r9
+ 8000ac8:      	blx	r3
+ 8000aca:      	cbz	r0, 0x8000aee <core::fmt::Formatter::pad_integral::hc0fd9b39f0f8d138+0x280> @ imm = #0x20
+ 8000acc:      	movs	r0, #0x1
+ 8000ace:      	add	sp, #0x1c
+ 8000ad0:      	pop.w	{r8, r9, r10, r11}
+ 8000ad4:      	pop	{r4, r5, r6, r7, pc}
+ 8000ad6:      	ldr.w	r3, [r8, #0xc]
+ 8000ada:      	mov	r0, r4
+ 8000adc:      	ldr	r1, [sp, #0x10]
+ 8000ade:      	mov	r2, r10
+ 8000ae0:      	blx	r3
+ 8000ae2:      	cbz	r0, 0x8000b02 <core::fmt::Formatter::pad_integral::hc0fd9b39f0f8d138+0x294> @ imm = #0x1c
+ 8000ae4:      	movs	r0, #0x1
+ 8000ae6:      	add	sp, #0x1c
+ 8000ae8:      	pop.w	{r8, r9, r10, r11}
+ 8000aec:      	pop	{r4, r5, r6, r7, pc}
+ 8000aee:      	ldr	r0, [sp, #0xc]
+ 8000af0:      	ldr	r1, [sp, #0x18]
+ 8000af2:      	strb	r1, [r0, #0x18]
+ 8000af4:      	str.w	r11, [r0, #0x10]
+ 8000af8:      	movs	r0, #0x0
+ 8000afa:      	add	sp, #0x1c
+ 8000afc:      	pop.w	{r8, r9, r10, r11}
+ 8000b00:      	pop	{r4, r5, r6, r7, pc}
+ 8000b02:      	movs	r5, #0x0
+ 8000b04:      	cmp	r9, r5
+ 8000b06:      	beq	0x8000b1c <core::fmt::Formatter::pad_integral::hc0fd9b39f0f8d138+0x2ae> @ imm = #0x12
+ 8000b08:      	ldr.w	r2, [r8, #0x10]
+ 8000b0c:      	mov	r0, r4
+ 8000b0e:      	mov	r1, r6
+ 8000b10:      	blx	r2
+ 8000b12:      	adds	r5, #0x1
+ 8000b14:      	cmp	r0, #0x0
+ 8000b16:      	beq	0x8000b04 <core::fmt::Formatter::pad_integral::hc0fd9b39f0f8d138+0x296> @ imm = #-0x16
+ 8000b18:      	subs	r1, r5, #0x1
+ 8000b1a:      	b	0x8000b1e <core::fmt::Formatter::pad_integral::hc0fd9b39f0f8d138+0x2b0> @ imm = #0x0
+ 8000b1c:      	mov	r1, r9
+ 8000b1e:      	movs	r0, #0x0
+ 8000b20:      	cmp	r1, r9
+ 8000b22:      	it	lo
+ 8000b24:      	movlo	r0, #0x1
+ 8000b26:      	add	sp, #0x1c
+ 8000b28:      	pop.w	{r8, r9, r10, r11}
+ 8000b2c:      	pop	{r4, r5, r6, r7, pc}
+
+08000b2e <core::fmt::Formatter::pad_integral::write_prefix::hf57831bac5366b3b>:
+ 8000b2e:      	push	{r4, r5, r6, r7, lr}
+ 8000b30:      	add	r7, sp, #0xc
+ 8000b32:      	str	r8, [sp, #-4]!
+ 8000b36:      	ldr.w	r8, [r7, #0x8]
+ 8000b3a:      	mov	r4, r3
+ 8000b3c:      	mov	r6, r1
+ 8000b3e:      	cmp.w	r2, #0x110000
+ 8000b42:      	beq	0x8000b5a <core::fmt::Formatter::pad_integral::write_prefix::hf57831bac5366b3b+0x2c> @ imm = #0x14
+ 8000b44:      	ldr	r3, [r6, #0x10]
+ 8000b46:      	mov	r1, r2
+ 8000b48:      	mov	r5, r0
+ 8000b4a:      	blx	r3
+ 8000b4c:      	mov	r1, r0
+ 8000b4e:      	mov	r0, r5
+ 8000b50:      	cbz	r1, 0x8000b5a <core::fmt::Formatter::pad_integral::write_prefix::hf57831bac5366b3b+0x2c> @ imm = #0x6
+ 8000b52:      	movs	r0, #0x1
+ 8000b54:      	ldr	r8, [sp], #4
+ 8000b58:      	pop	{r4, r5, r6, r7, pc}
+ 8000b5a:      	cbz	r4, 0x8000b6c <core::fmt::Formatter::pad_integral::write_prefix::hf57831bac5366b3b+0x3e> @ imm = #0xe
+ 8000b5c:      	ldr	r3, [r6, #0xc]
+ 8000b5e:      	mov	r1, r4
+ 8000b60:      	mov	r2, r8
+ 8000b62:      	ldr	r8, [sp], #4
+ 8000b66:      	pop.w	{r4, r5, r6, r7, lr}
+ 8000b6a:      	bx	r3
+ 8000b6c:      	movs	r0, #0x0
+ 8000b6e:      	ldr	r8, [sp], #4
+ 8000b72:      	pop	{r4, r5, r6, r7, pc}
+
+08000b74 <core::fmt::Formatter::pad::h761ef2fdce31a2f7>:
+ 8000b74:      	push	{r4, r5, r6, r7, lr}
+ 8000b76:      	add	r7, sp, #0xc
+ 8000b78:      	push.w	{r8, r9, r10, r11}
+ 8000b7c:      	sub	sp, #0x4
+ 8000b7e:      	mov	r8, r1
+ 8000b80:      	ldr.w	r12, [r0]
+ 8000b84:      	ldr	r1, [r0, #0x8]
+ 8000b86:      	orrs.w	r3, r12, r1
+ 8000b8a:      	bne	0x8000b92 <core::fmt::Formatter::pad::h761ef2fdce31a2f7+0x1e> @ imm = #0x4
+ 8000b8c:      	ldrd	r0, r1, [r0, #28]
+ 8000b90:      	b	0x8000cfa <core::fmt::Formatter::pad::h761ef2fdce31a2f7+0x186> @ imm = #0x166
+ 8000b92:      	lsls	r1, r1, #0x1f
+ 8000b94:      	beq	0x8000bf8 <core::fmt::Formatter::pad::h761ef2fdce31a2f7+0x84> @ imm = #0x60
+ 8000b96:      	ldr	r6, [r0, #0xc]
+ 8000b98:      	add.w	lr, r8, r2
+ 8000b9c:      	mov.w	r9, #0x0
+ 8000ba0:      	mov	r1, r8
+ 8000ba2:      	cbnz	r6, 0x8000bde <core::fmt::Formatter::pad::h761ef2fdce31a2f7+0x6a> @ imm = #0x38
+ 8000ba4:      	cmp	r1, lr
+ 8000ba6:      	beq	0x8000bf8 <core::fmt::Formatter::pad::h761ef2fdce31a2f7+0x84> @ imm = #0x4e
+ 8000ba8:      	ldrsb.w	r1, [r1]
+ 8000bac:      	cmp.w	r1, #0xffffffff
+ 8000bb0:      	itt	le
+ 8000bb2:      	uxtble	r1, r1
+ 8000bb4:      	cmple	r1, #0xe0
+ 8000bb6:      	cmp.w	r9, #0x0
+ 8000bba:      	beq	0x8000c04 <core::fmt::Formatter::pad::h761ef2fdce31a2f7+0x90> @ imm = #0x46
+ 8000bbc:      	cmp	r9, r2
+ 8000bbe:      	bhs	0x8000c02 <core::fmt::Formatter::pad::h761ef2fdce31a2f7+0x8e> @ imm = #0x40
+ 8000bc0:      	ldrsb.w	r1, [r8, r9]
+ 8000bc4:      	cmn.w	r1, #0x40
+ 8000bc8:      	bge	0x8000c04 <core::fmt::Formatter::pad::h761ef2fdce31a2f7+0x90> @ imm = #0x38
+ 8000bca:      	movs	r1, #0x0
+ 8000bcc:      	b	0x8000c06 <core::fmt::Formatter::pad::h761ef2fdce31a2f7+0x92> @ imm = #0x36
+ 8000bce:      	cmp	r1, #0xf0
+ 8000bd0:      	ite	hs
+ 8000bd2:      	addhs	r1, r4, #0x4
+ 8000bd4:      	addlo	r1, r4, #0x3
+ 8000bd6:      	subs	r3, r1, r4
+ 8000bd8:      	subs	r6, #0x1
+ 8000bda:      	add	r9, r3
+ 8000bdc:      	beq	0x8000ba4 <core::fmt::Formatter::pad::h761ef2fdce31a2f7+0x30> @ imm = #-0x3c
+ 8000bde:      	cmp	r1, lr
+ 8000be0:      	beq	0x8000bf8 <core::fmt::Formatter::pad::h761ef2fdce31a2f7+0x84> @ imm = #0x14
+ 8000be2:      	mov	r4, r1
+ 8000be4:      	ldrsb	r3, [r1], #1
+ 8000be8:      	cmp.w	r3, #0xffffffff
+ 8000bec:      	bgt	0x8000bd6 <core::fmt::Formatter::pad::h761ef2fdce31a2f7+0x62> @ imm = #-0x1a
+ 8000bee:      	uxtb	r1, r3
+ 8000bf0:      	cmp	r1, #0xe0
+ 8000bf2:      	bhs	0x8000bce <core::fmt::Formatter::pad::h761ef2fdce31a2f7+0x5a> @ imm = #-0x28
+ 8000bf4:      	adds	r1, r4, #0x2
+ 8000bf6:      	b	0x8000bd6 <core::fmt::Formatter::pad::h761ef2fdce31a2f7+0x62> @ imm = #-0x24
+ 8000bf8:      	mov	r9, r2
+ 8000bfa:      	cmp.w	r12, #0x0
+ 8000bfe:      	bne	0x8000c14 <core::fmt::Formatter::pad::h761ef2fdce31a2f7+0xa0> @ imm = #0x12
+ 8000c00:      	b	0x8000cf4 <core::fmt::Formatter::pad::h761ef2fdce31a2f7+0x180> @ imm = #0xf0
+ 8000c02:      	bne	0x8000bca <core::fmt::Formatter::pad::h761ef2fdce31a2f7+0x56> @ imm = #-0x3c
+ 8000c04:      	mov	r1, r8
+ 8000c06:      	cmp	r1, #0x0
+ 8000c08:      	ite	eq
+ 8000c0a:      	moveq	r9, r2
+ 8000c0c:      	movne	r8, r1
+ 8000c0e:      	cmp.w	r12, #0x0
+ 8000c12:      	beq	0x8000cf4 <core::fmt::Formatter::pad::h761ef2fdce31a2f7+0x180> @ imm = #0xde
+ 8000c14:      	ldr.w	r11, [r0, #0x4]
+ 8000c18:      	cmp.w	r9, #0x10
+ 8000c1c:      	bhs	0x8000c8a <core::fmt::Formatter::pad::h761ef2fdce31a2f7+0x116> @ imm = #0x6a
+ 8000c1e:      	cmp.w	r9, #0x0
+ 8000c22:      	beq	0x8000c9a <core::fmt::Formatter::pad::h761ef2fdce31a2f7+0x126> @ imm = #0x74
+ 8000c24:      	and	r12, r9, #0x3
+ 8000c28:      	lsrs.w	r2, r9, #0x2
+ 8000c2c:      	mov.w	r1, #0x0
+ 8000c30:      	beq	0x8000c9e <core::fmt::Formatter::pad::h761ef2fdce31a2f7+0x12a> @ imm = #0x6a
+ 8000c32:      	and	r2, r2, #0x3
+ 8000c36:      	add.w	r10, r8, #0x1
+ 8000c3a:      	sub.w	lr, r1, r2, lsl #2
+ 8000c3e:      	mvn	r2, #0x3
+ 8000c42:      	add.w	r4, r10, r2
+ 8000c46:      	adds	r2, #0x4
+ 8000c48:      	ldrsb.w	r6, [r4, #0x3]
+ 8000c4c:      	ldrsb.w	r3, [r4, #0x6]
+ 8000c50:      	ldrsb.w	r5, [r4, #0x5]
+ 8000c54:      	cmn.w	r6, #0x41
+ 8000c58:      	ldrsb.w	r4, [r4, #0x4]
+ 8000c5c:      	it	gt
+ 8000c5e:      	addgt	r1, #0x1
+ 8000c60:      	cmn.w	r4, #0x41
+ 8000c64:      	it	gt
+ 8000c66:      	addgt	r1, #0x1
+ 8000c68:      	cmn.w	r5, #0x41
+ 8000c6c:      	it	gt
+ 8000c6e:      	addgt	r1, #0x1
+ 8000c70:      	cmn.w	r3, #0x41
+ 8000c74:      	add.w	r3, lr, r2
+ 8000c78:      	it	gt
+ 8000c7a:      	addgt	r1, #0x1
+ 8000c7c:      	adds	r3, #0x4
+ 8000c7e:      	bne	0x8000c42 <core::fmt::Formatter::pad::h761ef2fdce31a2f7+0xce> @ imm = #-0x40
+ 8000c80:      	adds	r2, #0x4
+ 8000c82:      	cmp.w	r12, #0x0
+ 8000c86:      	bne	0x8000ca6 <core::fmt::Formatter::pad::h761ef2fdce31a2f7+0x132> @ imm = #0x1c
+ 8000c88:      	b	0x8000cd8 <core::fmt::Formatter::pad::h761ef2fdce31a2f7+0x164> @ imm = #0x4c
+ 8000c8a:      	mov	r6, r0
+ 8000c8c:      	mov	r0, r8
+ 8000c8e:      	mov	r1, r9
+ 8000c90:      	bl	0x8000d76 <core::str::count::do_count_chars::h5e415257fc3b70b7> @ imm = #0xe2
+ 8000c94:      	mov	r1, r0
+ 8000c96:      	mov	r0, r6
+ 8000c98:      	b	0x8000cd8 <core::fmt::Formatter::pad::h761ef2fdce31a2f7+0x164> @ imm = #0x3c
+ 8000c9a:      	movs	r1, #0x0
+ 8000c9c:      	b	0x8000cd8 <core::fmt::Formatter::pad::h761ef2fdce31a2f7+0x164> @ imm = #0x38
+ 8000c9e:      	movs	r2, #0x0
+ 8000ca0:      	cmp.w	r12, #0x0
+ 8000ca4:      	beq	0x8000cd8 <core::fmt::Formatter::pad::h761ef2fdce31a2f7+0x164> @ imm = #0x30
+ 8000ca6:      	ldrsb.w	r3, [r8, r2]
+ 8000caa:      	cmn.w	r3, #0x41
+ 8000cae:      	it	gt
+ 8000cb0:      	addgt	r1, #0x1
+ 8000cb2:      	cmp.w	r12, #0x1
+ 8000cb6:      	beq	0x8000cd8 <core::fmt::Formatter::pad::h761ef2fdce31a2f7+0x164> @ imm = #0x1e
+ 8000cb8:      	add	r2, r8
+ 8000cba:      	ldrsb.w	r3, [r2, #0x1]
+ 8000cbe:      	cmn.w	r3, #0x41
+ 8000cc2:      	it	gt
+ 8000cc4:      	addgt	r1, #0x1
+ 8000cc6:      	cmp.w	r12, #0x2
+ 8000cca:      	beq	0x8000cd8 <core::fmt::Formatter::pad::h761ef2fdce31a2f7+0x164> @ imm = #0xa
+ 8000ccc:      	ldrsb.w	r2, [r2, #0x2]
+ 8000cd0:      	cmn.w	r2, #0x41
+ 8000cd4:      	it	gt
+ 8000cd6:      	addgt	r1, #0x1
+ 8000cd8:      	cmp	r11, r1
+ 8000cda:      	bls	0x8000cf4 <core::fmt::Formatter::pad::h761ef2fdce31a2f7+0x180> @ imm = #0x16
+ 8000cdc:      	ldrb	r3, [r0, #0x18]
+ 8000cde:      	sub.w	r1, r11, r1
+ 8000ce2:      	subs	r2, r3, #0x3
+ 8000ce4:      	it	ne
+ 8000ce6:      	movne	r2, r3
+ 8000ce8:      	cbz	r2, 0x8000d10 <core::fmt::Formatter::pad::h761ef2fdce31a2f7+0x19c> @ imm = #0x24
+ 8000cea:      	cmp	r2, #0x1
+ 8000cec:      	bne	0x8000d0a <core::fmt::Formatter::pad::h761ef2fdce31a2f7+0x196> @ imm = #0x1a
+ 8000cee:      	mov	r2, r1
+ 8000cf0:      	movs	r1, #0x0
+ 8000cf2:      	b	0x8000d10 <core::fmt::Formatter::pad::h761ef2fdce31a2f7+0x19c> @ imm = #0x1a
+ 8000cf4:      	ldrd	r0, r1, [r0, #28]
+ 8000cf8:      	mov	r2, r9
+ 8000cfa:      	ldr	r3, [r1, #0xc]
+ 8000cfc:      	mov	r1, r8
+ 8000cfe:      	add	sp, #0x4
+ 8000d00:      	pop.w	{r8, r9, r10, r11}
+ 8000d04:      	pop.w	{r4, r5, r6, r7, lr}
+ 8000d08:      	bx	r3
+ 8000d0a:      	lsrs	r2, r1, #0x1
+ 8000d0c:      	adds	r1, #0x1
+ 8000d0e:      	lsrs	r1, r1, #0x1
+ 8000d10:      	ldr.w	r10, [r0, #0x10]
+ 8000d14:      	adds	r6, r2, #0x1
+ 8000d16:      	ldrd	r4, r11, [r0, #28]
+ 8000d1a:      	str	r1, [sp]
+ 8000d1c:      	subs	r6, #0x1
+ 8000d1e:      	beq	0x8000d30 <core::fmt::Formatter::pad::h761ef2fdce31a2f7+0x1bc> @ imm = #0xe
+ 8000d20:      	ldr.w	r2, [r11, #0x10]
+ 8000d24:      	mov	r0, r4
+ 8000d26:      	mov	r1, r10
+ 8000d28:      	blx	r2
+ 8000d2a:      	cmp	r0, #0x0
+ 8000d2c:      	beq	0x8000d1c <core::fmt::Formatter::pad::h761ef2fdce31a2f7+0x1a8> @ imm = #-0x14
+ 8000d2e:      	b	0x8000d3e <core::fmt::Formatter::pad::h761ef2fdce31a2f7+0x1ca> @ imm = #0xc
+ 8000d30:      	ldr.w	r3, [r11, #0xc]
+ 8000d34:      	mov	r0, r4
+ 8000d36:      	mov	r1, r8
+ 8000d38:      	mov	r2, r9
+ 8000d3a:      	blx	r3
+ 8000d3c:      	cbz	r0, 0x8000d48 <core::fmt::Formatter::pad::h761ef2fdce31a2f7+0x1d4> @ imm = #0x8
+ 8000d3e:      	movs	r0, #0x1
+ 8000d40:      	add	sp, #0x4
+ 8000d42:      	pop.w	{r8, r9, r10, r11}
+ 8000d46:      	pop	{r4, r5, r6, r7, pc}
+ 8000d48:      	ldr	r6, [sp]
+ 8000d4a:      	movs	r5, #0x0
+ 8000d4c:      	cmp	r6, r5
+ 8000d4e:      	beq	0x8000d64 <core::fmt::Formatter::pad::h761ef2fdce31a2f7+0x1f0> @ imm = #0x12
+ 8000d50:      	ldr.w	r2, [r11, #0x10]
+ 8000d54:      	mov	r0, r4
+ 8000d56:      	mov	r1, r10
+ 8000d58:      	blx	r2
+ 8000d5a:      	adds	r5, #0x1
+ 8000d5c:      	cmp	r0, #0x0
+ 8000d5e:      	beq	0x8000d4c <core::fmt::Formatter::pad::h761ef2fdce31a2f7+0x1d8> @ imm = #-0x16
+ 8000d60:      	subs	r1, r5, #0x1
+ 8000d62:      	b	0x8000d66 <core::fmt::Formatter::pad::h761ef2fdce31a2f7+0x1f2> @ imm = #0x0
+ 8000d64:      	mov	r1, r6
+ 8000d66:      	movs	r0, #0x0
+ 8000d68:      	cmp	r1, r6
+ 8000d6a:      	it	lo
+ 8000d6c:      	movlo	r0, #0x1
+ 8000d6e:      	add	sp, #0x4
+ 8000d70:      	pop.w	{r8, r9, r10, r11}
+ 8000d74:      	pop	{r4, r5, r6, r7, pc}
+
+08000d76 <core::str::count::do_count_chars::h5e415257fc3b70b7>:
+ 8000d76:      	push	{r4, r5, r6, r7, lr}
+ 8000d78:      	add	r7, sp, #0xc
+ 8000d7a:      	push.w	{r8, r9, r10, r11}
+ 8000d7e:      	sub	sp, #0x8
+ 8000d80:      	mov	r9, r0
+ 8000d82:      	adds	r0, #0x3
+ 8000d84:      	bic	r10, r0, #0x3
+ 8000d88:      	sub.w	r8, r10, r9
+ 8000d8c:      	cmp	r1, r8
+ 8000d8e:      	bhs	0x8000dfc <core::str::count::do_count_chars::h5e415257fc3b70b7+0x86> @ imm = #0x6a
+ 8000d90:      	cmp	r1, #0x0
+ 8000d92:      	beq	0x8000e22 <core::str::count::do_count_chars::h5e415257fc3b70b7+0xac> @ imm = #0x8c
+ 8000d94:      	and	r12, r1, #0x3
+ 8000d98:      	lsrs	r2, r1, #0x2
+ 8000d9a:      	mov.w	r0, #0x0
+ 8000d9e:      	beq.w	0x8001204 <core::str::count::do_count_chars::h5e415257fc3b70b7+0x48e> @ imm = #0x462
+ 8000da2:      	sub.w	lr, r0, r2, lsl #2
+ 8000da6:      	add.w	r6, r9, #0x1
+ 8000daa:      	mvn	r5, #0x3
+ 8000dae:      	adds	r3, r6, r5
+ 8000db0:      	adds	r5, #0x4
+ 8000db2:      	ldrsb.w	r1, [r3, #0x3]
+ 8000db6:      	ldrsb.w	r4, [r3, #0x6]
+ 8000dba:      	ldrsb.w	r2, [r3, #0x5]
+ 8000dbe:      	cmn.w	r1, #0x41
+ 8000dc2:      	ldrsb.w	r3, [r3, #0x4]
+ 8000dc6:      	it	gt
+ 8000dc8:      	addgt	r0, #0x1
+ 8000dca:      	add.w	r1, lr, r5
+ 8000dce:      	cmn.w	r3, #0x41
+ 8000dd2:      	it	gt
+ 8000dd4:      	addgt	r0, #0x1
+ 8000dd6:      	cmn.w	r2, #0x41
+ 8000dda:      	it	gt
+ 8000ddc:      	addgt	r0, #0x1
+ 8000dde:      	cmn.w	r4, #0x41
+ 8000de2:      	it	gt
+ 8000de4:      	addgt	r0, #0x1
+ 8000de6:      	adds	r1, #0x4
+ 8000de8:      	bne	0x8000dae <core::str::count::do_count_chars::h5e415257fc3b70b7+0x38> @ imm = #-0x3e
+ 8000dea:      	adds	r2, r5, #0x4
+ 8000dec:      	cmp.w	r12, #0x0
+ 8000df0:      	bne.w	0x800120e <core::str::count::do_count_chars::h5e415257fc3b70b7+0x498> @ imm = #0x41a
+ 8000df4:      	add	sp, #0x8
+ 8000df6:      	pop.w	{r8, r9, r10, r11}
+ 8000dfa:      	pop	{r4, r5, r6, r7, pc}
+ 8000dfc:      	sub.w	lr, r1, r8
+ 8000e00:      	lsrs.w	r12, lr, #0x2
+ 8000e04:      	beq	0x8000d90 <core::str::count::do_count_chars::h5e415257fc3b70b7+0x1a> @ imm = #-0x78
+ 8000e06:      	and	r2, lr, #0x3
+ 8000e0a:      	cmp	r10, r9
+ 8000e0c:      	bne	0x8000e12 <core::str::count::do_count_chars::h5e415257fc3b70b7+0x9c> @ imm = #0x2
+ 8000e0e:      	movs	r0, #0x0
+ 8000e10:      	b	0x8000eac <core::str::count::do_count_chars::h5e415257fc3b70b7+0x136> @ imm = #0x98
+ 8000e12:      	sub.w	r0, r9, r10
+ 8000e16:      	cmn.w	r0, #0x4
+ 8000e1a:      	bls	0x8000e2c <core::str::count::do_count_chars::h5e415257fc3b70b7+0xb6> @ imm = #0xe
+ 8000e1c:      	movs	r0, #0x0
+ 8000e1e:      	movs	r5, #0x0
+ 8000e20:      	b	0x8000e74 <core::str::count::do_count_chars::h5e415257fc3b70b7+0xfe> @ imm = #0x50
+ 8000e22:      	movs	r0, #0x0
+ 8000e24:      	add	sp, #0x8
+ 8000e26:      	pop.w	{r8, r9, r10, r11}
+ 8000e2a:      	pop	{r4, r5, r6, r7, pc}
+ 8000e2c:      	add.w	r11, r9, #0x1
+ 8000e30:      	movs	r0, #0x0
+ 8000e32:      	mvn	r6, #0x3
+ 8000e36:      	add.w	r5, r11, r6
+ 8000e3a:      	ldrsb.w	r4, [r5, #0x3]
+ 8000e3e:      	ldrsb.w	r3, [r5, #0x6]
+ 8000e42:      	ldrsb.w	r1, [r5, #0x5]
+ 8000e46:      	cmn.w	r4, #0x41
+ 8000e4a:      	ldrsb.w	r5, [r5, #0x4]
+ 8000e4e:      	it	gt
+ 8000e50:      	addgt	r0, #0x1
+ 8000e52:      	cmn.w	r5, #0x41
+ 8000e56:      	it	gt
+ 8000e58:      	addgt	r0, #0x1
+ 8000e5a:      	cmn.w	r1, #0x41
+ 8000e5e:      	it	gt
+ 8000e60:      	addgt	r0, #0x1
+ 8000e62:      	cmn.w	r3, #0x41
+ 8000e66:      	it	gt
+ 8000e68:      	addgt	r0, #0x1
+ 8000e6a:      	adds.w	r5, r6, #0x8
+ 8000e6e:      	add.w	r6, r6, #0x4
+ 8000e72:      	bne	0x8000e36 <core::str::count::do_count_chars::h5e415257fc3b70b7+0xc0> @ imm = #-0x40
+ 8000e74:      	cmp	r10, r9
+ 8000e76:      	beq	0x8000eac <core::str::count::do_count_chars::h5e415257fc3b70b7+0x136> @ imm = #0x32
+ 8000e78:      	ldrsb.w	r1, [r9, r5]
+ 8000e7c:      	cmn.w	r1, #0x41
+ 8000e80:      	it	gt
+ 8000e82:      	addgt	r0, #0x1
+ 8000e84:      	cmp.w	r8, #0x1
+ 8000e88:      	beq	0x8000eac <core::str::count::do_count_chars::h5e415257fc3b70b7+0x136> @ imm = #0x20
+ 8000e8a:      	add.w	r1, r9, r5
+ 8000e8e:      	ldrsb.w	r3, [r1, #0x1]
+ 8000e92:      	cmn.w	r3, #0x41
+ 8000e96:      	it	gt
+ 8000e98:      	addgt	r0, #0x1
+ 8000e9a:      	cmp.w	r8, #0x2
+ 8000e9e:      	beq	0x8000eac <core::str::count::do_count_chars::h5e415257fc3b70b7+0x136> @ imm = #0xa
+ 8000ea0:      	ldrsb.w	r1, [r1, #0x2]
+ 8000ea4:      	cmn.w	r1, #0x41
+ 8000ea8:      	it	gt
+ 8000eaa:      	addgt	r0, #0x1
+ 8000eac:      	add.w	r4, r9, r8
+ 8000eb0:      	movs	r3, #0x0
+ 8000eb2:      	cbz	r2, 0x8000ee6 <core::str::count::do_count_chars::h5e415257fc3b70b7+0x170> @ imm = #0x30
+ 8000eb4:      	bic	r1, lr, #0x3
+ 8000eb8:      	add	r1, r4
+ 8000eba:      	ldrsb.w	r6, [r1]
+ 8000ebe:      	cmn.w	r6, #0x41
+ 8000ec2:      	it	gt
+ 8000ec4:      	movgt	r3, #0x1
+ 8000ec6:      	cmp	r2, #0x1
+ 8000ec8:      	beq	0x8000ee6 <core::str::count::do_count_chars::h5e415257fc3b70b7+0x170> @ imm = #0x1a
+ 8000eca:      	ldrsb.w	r6, [r1, #0x1]
+ 8000ece:      	cmn.w	r6, #0x41
+ 8000ed2:      	it	gt
+ 8000ed4:      	addgt	r3, #0x1
+ 8000ed6:      	cmp	r2, #0x2
+ 8000ed8:      	beq	0x8000ee6 <core::str::count::do_count_chars::h5e415257fc3b70b7+0x170> @ imm = #0xa
+ 8000eda:      	ldrsb.w	r1, [r1, #0x2]
+ 8000ede:      	cmn.w	r1, #0x41
+ 8000ee2:      	it	gt
+ 8000ee4:      	addgt	r3, #0x1
+ 8000ee6:      	add	r0, r3
+ 8000ee8:      	b	0x8000f10 <core::str::count::do_count_chars::h5e415257fc3b70b7+0x19a> @ imm = #0x24
+ 8000eea:      	mov.w	r8, #0x0
+ 8000eee:      	uxtb16	r2, r8
+ 8000ef2:      	uxtb16	r3, r8, ror #8
+ 8000ef6:      	add	r2, r3
+ 8000ef8:      	sub.w	r12, r12, r11
+ 8000efc:      	add.w	r4, r10, r11, lsl #2
+ 8000f00:      	ands	r1, r11, #0x3
+ 8000f04:      	add.w	r2, r2, r2, lsl #16
+ 8000f08:      	add.w	r0, r0, r2, lsr #16
+ 8000f0c:      	bne.w	0x80011a2 <core::str::count::do_count_chars::h5e415257fc3b70b7+0x42c> @ imm = #0x292
+ 8000f10:      	cmp.w	r12, #0x0
+ 8000f14:      	beq.w	0x8000df4 <core::str::count::do_count_chars::h5e415257fc3b70b7+0x7e> @ imm = #-0x124
+ 8000f18:      	cmp.w	r12, #0xc0
+ 8000f1c:      	mov	r11, r12
+ 8000f1e:      	it	hs
+ 8000f20:      	movhs.w	r11, #0xc0
+ 8000f24:      	mov	r10, r4
+ 8000f26:      	cmp.w	r12, #0x4
+ 8000f2a:      	blo	0x8000eea <core::str::count::do_count_chars::h5e415257fc3b70b7+0x174> @ imm = #-0x44
+ 8000f2c:      	mvn	r1, #0xf
+ 8000f30:      	movs	r2, #0x1
+ 8000f32:      	add.w	r1, r1, r11, lsl #2
+ 8000f36:      	cmp	r1, #0x30
+ 8000f38:      	add.w	r2, r2, r1, lsr #4
+ 8000f3c:      	strd	r2, r10, [sp]
+ 8000f40:      	bhs	0x8000f4a <core::str::count::do_count_chars::h5e415257fc3b70b7+0x1d4> @ imm = #0x6
+ 8000f42:      	mov.w	r8, #0x0
+ 8000f46:      	mov	r4, r10
+ 8000f48:      	b	0x80010a2 <core::str::count::do_count_chars::h5e415257fc3b70b7+0x32c> @ imm = #0x156
+ 8000f4a:      	bic	r9, r2, #0x3
+ 8000f4e:      	mov.w	r8, #0x0
+ 8000f52:      	mov	r4, r10
+ 8000f54:      	ldm.w	r4, {r1, r2, r3, r10}
+ 8000f58:      	subs.w	r9, r9, #0x4
+ 8000f5c:      	ldr	r6, [r4, #0x18]
+ 8000f5e:      	mvn.w	lr, r1
+ 8000f62:      	lsr.w	r5, lr, #0x7
+ 8000f66:      	orr.w	r1, r5, r1, lsr #6
+ 8000f6a:      	mvn.w	r5, r2
+ 8000f6e:      	bic	r1, r1, #0xfefefefe
+ 8000f72:      	lsr.w	r5, r5, #0x7
+ 8000f76:      	orr.w	r2, r5, r2, lsr #6
+ 8000f7a:      	add	r1, r8
+ 8000f7c:      	bic	r2, r2, #0xfefefefe
+ 8000f80:      	add	r2, r1
+ 8000f82:      	mvn.w	r1, r3
+ 8000f86:      	lsr.w	r5, r1, #0x7
+ 8000f8a:      	orr.w	r3, r5, r3, lsr #6
+ 8000f8e:      	bic	r3, r3, #0xfefefefe
+ 8000f92:      	ldr	r5, [r4, #0x10]
+ 8000f94:      	add	r2, r3
+ 8000f96:      	mvn.w	r3, r10
+ 8000f9a:      	lsr.w	r3, r3, #0x7
+ 8000f9e:      	ldr	r1, [r4, #0x14]
+ 8000fa0:      	orr.w	r3, r3, r10, lsr #6
+ 8000fa4:      	ldr.w	r8, [r4, #0x38]
+ 8000fa8:      	bic	r3, r3, #0xfefefefe
+ 8000fac:      	ldr.w	lr, [r4, #0x3c]
+ 8000fb0:      	add	r2, r3
+ 8000fb2:      	mvn.w	r3, r5
+ 8000fb6:      	lsr.w	r3, r3, #0x7
+ 8000fba:      	orr.w	r3, r3, r5, lsr #6
+ 8000fbe:      	ldr	r5, [r4, #0x1c]
+ 8000fc0:      	bic	r3, r3, #0xfefefefe
+ 8000fc4:      	add	r2, r3
+ 8000fc6:      	mvn.w	r3, r1
+ 8000fca:      	lsr.w	r3, r3, #0x7
+ 8000fce:      	orr.w	r1, r3, r1, lsr #6
+ 8000fd2:      	bic	r1, r1, #0xfefefefe
+ 8000fd6:      	ldr	r3, [r4, #0x20]
+ 8000fd8:      	add	r1, r2
+ 8000fda:      	mvn.w	r2, r6
+ 8000fde:      	lsr.w	r2, r2, #0x7
+ 8000fe2:      	orr.w	r2, r2, r6, lsr #6
+ 8000fe6:      	ldr	r6, [r4, #0x24]
+ 8000fe8:      	bic	r2, r2, #0xfefefefe
+ 8000fec:      	add	r1, r2
+ 8000fee:      	mvn.w	r2, r5
+ 8000ff2:      	lsr.w	r2, r2, #0x7
+ 8000ff6:      	orr.w	r2, r2, r5, lsr #6
+ 8000ffa:      	ldr	r5, [r4, #0x28]
+ 8000ffc:      	bic	r2, r2, #0xfefefefe
+ 8001000:      	add	r1, r2
+ 8001002:      	mvn.w	r2, r3
+ 8001006:      	lsr.w	r2, r2, #0x7
+ 800100a:      	orr.w	r2, r2, r3, lsr #6
+ 800100e:      	ldr	r3, [r4, #0x2c]
+ 8001010:      	bic	r2, r2, #0xfefefefe
+ 8001014:      	add	r1, r2
+ 8001016:      	mvn.w	r2, r6
+ 800101a:      	lsr.w	r2, r2, #0x7
+ 800101e:      	orr.w	r2, r2, r6, lsr #6
+ 8001022:      	ldr	r6, [r4, #0x30]
+ 8001024:      	bic	r2, r2, #0xfefefefe
+ 8001028:      	add	r1, r2
+ 800102a:      	mvn.w	r2, r5
+ 800102e:      	lsr.w	r2, r2, #0x7
+ 8001032:      	orr.w	r2, r2, r5, lsr #6
+ 8001036:      	ldr	r5, [r4, #0x34]
+ 8001038:      	bic	r2, r2, #0xfefefefe
+ 800103c:      	add.w	r4, r4, #0x40
+ 8001040:      	add	r1, r2
+ 8001042:      	mvn.w	r2, r3
+ 8001046:      	lsr.w	r2, r2, #0x7
+ 800104a:      	orr.w	r2, r2, r3, lsr #6
+ 800104e:      	bic	r2, r2, #0xfefefefe
+ 8001052:      	add	r1, r2
+ 8001054:      	mvn.w	r2, r6
+ 8001058:      	lsr.w	r2, r2, #0x7
+ 800105c:      	orr.w	r2, r2, r6, lsr #6
+ 8001060:      	bic	r2, r2, #0xfefefefe
+ 8001064:      	add	r1, r2
+ 8001066:      	mvn.w	r2, r5
+ 800106a:      	lsr.w	r2, r2, #0x7
+ 800106e:      	orr.w	r2, r2, r5, lsr #6
+ 8001072:      	bic	r2, r2, #0xfefefefe
+ 8001076:      	add	r1, r2
+ 8001078:      	mvn.w	r2, r8
+ 800107c:      	lsr.w	r2, r2, #0x7
+ 8001080:      	orr.w	r2, r2, r8, lsr #6
+ 8001084:      	bic	r2, r2, #0xfefefefe
+ 8001088:      	add	r1, r2
+ 800108a:      	mvn.w	r2, lr
+ 800108e:      	lsr.w	r2, r2, #0x7
+ 8001092:      	orr.w	r2, r2, lr, lsr #6
+ 8001096:      	bic	r2, r2, #0xfefefefe
+ 800109a:      	add.w	r8, r2, r1
+ 800109e:      	bne.w	0x8000f54 <core::str::count::do_count_chars::h5e415257fc3b70b7+0x1de> @ imm = #-0x14e
+ 80010a2:      	ldr	r1, [sp]
+ 80010a4:      	ldr.w	r10, [sp, #0x4]
+ 80010a8:      	ands	lr, r1, #0x3
+ 80010ac:      	beq.w	0x8000eee <core::str::count::do_count_chars::h5e415257fc3b70b7+0x178> @ imm = #-0x1c2
+ 80010b0:      	ldm.w	r4, {r2, r3, r6}
+ 80010b4:      	cmp.w	lr, #0x1
+ 80010b8:      	ldr	r5, [r4, #0xc]
+ 80010ba:      	mvn.w	r1, r2
+ 80010be:      	lsr.w	r1, r1, #0x7
+ 80010c2:      	orr.w	r1, r1, r2, lsr #6
+ 80010c6:      	mvn.w	r2, r3
+ 80010ca:      	lsr.w	r2, r2, #0x7
+ 80010ce:      	bic	r1, r1, #0xfefefefe
+ 80010d2:      	orr.w	r2, r2, r3, lsr #6
+ 80010d6:      	add	r1, r8
+ 80010d8:      	bic	r2, r2, #0xfefefefe
+ 80010dc:      	add	r1, r2
+ 80010de:      	mvn.w	r2, r6
+ 80010e2:      	lsr.w	r2, r2, #0x7
+ 80010e6:      	orr.w	r2, r2, r6, lsr #6
+ 80010ea:      	bic	r2, r2, #0xfefefefe
+ 80010ee:      	add	r1, r2
+ 80010f0:      	mvn.w	r2, r5
+ 80010f4:      	lsr.w	r2, r2, #0x7
+ 80010f8:      	orr.w	r2, r2, r5, lsr #6
+ 80010fc:      	bic	r2, r2, #0xfefefefe
+ 8001100:      	add.w	r8, r2, r1
+ 8001104:      	beq.w	0x8000eee <core::str::count::do_count_chars::h5e415257fc3b70b7+0x178> @ imm = #-0x21a
+ 8001108:      	add.w	r5, r4, #0x10
+ 800110c:      	cmp.w	lr, #0x2
+ 8001110:      	ldm	r5, {r1, r2, r3, r5}
+ 8001112:      	mvn.w	r6, r1
+ 8001116:      	lsr.w	r6, r6, #0x7
+ 800111a:      	orr.w	r1, r6, r1, lsr #6
+ 800111e:      	mvn.w	r6, r2
+ 8001122:      	bic	r1, r1, #0xfefefefe
+ 8001126:      	lsr.w	r6, r6, #0x7
+ 800112a:      	orr.w	r2, r6, r2, lsr #6
+ 800112e:      	add	r1, r8
+ 8001130:      	bic	r2, r2, #0xfefefefe
+ 8001134:      	add	r1, r2
+ 8001136:      	mvn.w	r2, r3
+ 800113a:      	lsr.w	r2, r2, #0x7
+ 800113e:      	orr.w	r2, r2, r3, lsr #6
+ 8001142:      	bic	r2, r2, #0xfefefefe
+ 8001146:      	add	r1, r2
+ 8001148:      	mvn.w	r2, r5
+ 800114c:      	lsr.w	r2, r2, #0x7
+ 8001150:      	orr.w	r2, r2, r5, lsr #6
+ 8001154:      	bic	r2, r2, #0xfefefefe
+ 8001158:      	add.w	r8, r2, r1
+ 800115c:      	beq.w	0x8000eee <core::str::count::do_count_chars::h5e415257fc3b70b7+0x178> @ imm = #-0x272
+ 8001160:      	add.w	r6, r4, #0x20
+ 8001164:      	ldm	r6, {r1, r2, r3, r6}
+ 8001166:      	mvns	r5, r1
+ 8001168:      	lsrs	r5, r5, #0x7
+ 800116a:      	orr.w	r1, r5, r1, lsr #6
+ 800116e:      	mvns	r5, r2
+ 8001170:      	bic	r1, r1, #0xfefefefe
+ 8001174:      	lsrs	r5, r5, #0x7
+ 8001176:      	orr.w	r2, r5, r2, lsr #6
+ 800117a:      	add	r1, r8
+ 800117c:      	bic	r2, r2, #0xfefefefe
+ 8001180:      	add	r1, r2
+ 8001182:      	mvns	r2, r3
+ 8001184:      	lsrs	r2, r2, #0x7
+ 8001186:      	orr.w	r2, r2, r3, lsr #6
+ 800118a:      	bic	r2, r2, #0xfefefefe
+ 800118e:      	add	r1, r2
+ 8001190:      	mvns	r2, r6
+ 8001192:      	lsrs	r2, r2, #0x7
+ 8001194:      	orr.w	r2, r2, r6, lsr #6
+ 8001198:      	bic	r2, r2, #0xfefefefe
+ 800119c:      	add.w	r8, r2, r1
+ 80011a0:      	b	0x8000eee <core::str::count::do_count_chars::h5e415257fc3b70b7+0x178> @ imm = #-0x2b6
+ 80011a2:      	and	r3, r11, #0xfc
+ 80011a6:      	cmp	r1, #0x1
+ 80011a8:      	ldr.w	r2, [r10, r3, lsl #2]
+ 80011ac:      	mvn.w	r6, r2
+ 80011b0:      	lsr.w	r6, r6, #0x7
+ 80011b4:      	orr.w	r2, r6, r2, lsr #6
+ 80011b8:      	bic	r2, r2, #0xfefefefe
+ 80011bc:      	beq	0x80011ea <core::str::count::do_count_chars::h5e415257fc3b70b7+0x474> @ imm = #0x2a
+ 80011be:      	add.w	r3, r10, r3, lsl #2
+ 80011c2:      	cmp	r1, #0x2
+ 80011c4:      	ldr	r6, [r3, #0x4]
+ 80011c6:      	mvn.w	r5, r6
+ 80011ca:      	lsr.w	r5, r5, #0x7
+ 80011ce:      	orr.w	r6, r5, r6, lsr #6
+ 80011d2:      	bic	r6, r6, #0xfefefefe
+ 80011d6:      	add	r2, r6
+ 80011d8:      	beq	0x80011ea <core::str::count::do_count_chars::h5e415257fc3b70b7+0x474> @ imm = #0xe
+ 80011da:      	ldr	r1, [r3, #0x8]
+ 80011dc:      	mvns	r3, r1
+ 80011de:      	lsrs	r3, r3, #0x7
+ 80011e0:      	orr.w	r1, r3, r1, lsr #6
+ 80011e4:      	bic	r1, r1, #0xfefefefe
+ 80011e8:      	add	r2, r1
+ 80011ea:      	uxtb16	r1, r2
+ 80011ee:      	uxtb16	r2, r2, ror #8
+ 80011f2:      	add	r1, r2
+ 80011f4:      	add.w	r1, r1, r1, lsl #16
+ 80011f8:      	add.w	r0, r0, r1, lsr #16
+ 80011fc:      	add	sp, #0x8
+ 80011fe:      	pop.w	{r8, r9, r10, r11}
+ 8001202:      	pop	{r4, r5, r6, r7, pc}
+ 8001204:      	movs	r2, #0x0
+ 8001206:      	cmp.w	r12, #0x0
+ 800120a:      	beq.w	0x8000df4 <core::str::count::do_count_chars::h5e415257fc3b70b7+0x7e> @ imm = #-0x41a
+ 800120e:      	ldrsb.w	r1, [r9, r2]
+ 8001212:      	cmn.w	r1, #0x41
+ 8001216:      	it	gt
+ 8001218:      	addgt	r0, #0x1
+ 800121a:      	cmp.w	r12, #0x1
+ 800121e:      	beq.w	0x8000df4 <core::str::count::do_count_chars::h5e415257fc3b70b7+0x7e> @ imm = #-0x42e
+ 8001222:      	add	r2, r9
+ 8001224:      	ldrsb.w	r1, [r2, #0x1]
+ 8001228:      	cmn.w	r1, #0x41
+ 800122c:      	it	gt
+ 800122e:      	addgt	r0, #0x1
+ 8001230:      	cmp.w	r12, #0x2
+ 8001234:      	beq.w	0x8000df4 <core::str::count::do_count_chars::h5e415257fc3b70b7+0x7e> @ imm = #-0x444
+ 8001238:      	ldrsb.w	r1, [r2, #0x2]
+ 800123c:      	cmn.w	r1, #0x41
+ 8001240:      	it	gt
+ 8001242:      	addgt	r0, #0x1
+ 8001244:      	add	sp, #0x8
+ 8001246:      	pop.w	{r8, r9, r10, r11}
+ 800124a:      	pop	{r4, r5, r6, r7, pc}
+
+0800124c <core::fmt::num::imp::<impl core::fmt::Display for usize>::fmt::h9a905a1ca45cd83b>:
+ 800124c:      	push	{r4, r5, r6, r7, lr}
+ 800124e:      	add	r7, sp, #0xc
+ 8001250:      	push.w	{r8, r9, r10, r11}
+ 8001254:      	sub	sp, #0x1c
+ 8001256:      	ldr	r4, [r0]
+ 8001258:      	movw	r0, #0x167a
+ 800125c:      	movw	lr, #0x2710
+ 8001260:      	mov	r5, r1
+ 8001262:      	cmp	r4, lr
+ 8001264:      	movt	r0, #0x800
+ 8001268:      	blo	0x80012e6 <core::fmt::num::imp::<impl core::fmt::Display for usize>::fmt::h9a905a1ca45cd83b+0x9a> @ imm = #0x7a
+ 800126a:      	movw	r8, #0x1759
+ 800126e:      	movw	r3, #0xe0ff
+ 8001272:      	sub.w	r11, r7, #0x26
+ 8001276:      	movs	r1, #0x0
+ 8001278:      	movt	r8, #0xd1b7
+ 800127c:      	movw	r9, #0x147b
+ 8001280:      	mov.w	r10, #0x64
+ 8001284:      	movt	r3, #0x5f5
+ 8001288:      	str	r5, [sp, #0xc]
+ 800128a:      	umull	r2, r5, r4, r8
+ 800128e:      	add.w	r12, r11, r1
+ 8001292:      	subs	r1, #0x4
+ 8001294:      	cmp	r4, r3
+ 8001296:      	lsr.w	r2, r5, #0xd
+ 800129a:      	mls	r5, r2, lr, r4
+ 800129e:      	mov	r4, r2
+ 80012a0:      	uxth	r6, r5
+ 80012a2:      	lsr.w	r6, r6, #0x2
+ 80012a6:      	mul	r6, r6, r9
+ 80012aa:      	lsr.w	r6, r6, #0x11
+ 80012ae:      	mls	r5, r6, r10, r5
+ 80012b2:      	ldrh.w	r6, [r0, r6, lsl #1]
+ 80012b6:      	strh.w	r6, [r12, #0x6]
+ 80012ba:      	uxth	r5, r5
+ 80012bc:      	ldrh.w	r5, [r0, r5, lsl #1]
+ 80012c0:      	strh.w	r5, [r12, #0x8]
+ 80012c4:      	bhi	0x800128a <core::fmt::num::imp::<impl core::fmt::Display for usize>::fmt::h9a905a1ca45cd83b+0x3e> @ imm = #-0x3e
+ 80012c6:      	ldr	r5, [sp, #0xc]
+ 80012c8:      	add.w	r3, r1, #0xa
+ 80012cc:      	mov	r4, r2
+ 80012ce:      	cmp	r4, #0x63
+ 80012d0:      	bhi	0x80012ec <core::fmt::num::imp::<impl core::fmt::Display for usize>::fmt::h9a905a1ca45cd83b+0xa0> @ imm = #0x18
+ 80012d2:      	mov	r1, r4
+ 80012d4:      	cmp	r1, #0xa
+ 80012d6:      	blo	0x8001310 <core::fmt::num::imp::<impl core::fmt::Display for usize>::fmt::h9a905a1ca45cd83b+0xc4> @ imm = #0x36
+ 80012d8:      	ldrh.w	r0, [r0, r1, lsl #1]
+ 80012dc:      	subs	r2, r3, #0x2
+ 80012de:      	sub.w	r1, r7, #0x26
+ 80012e2:      	strh	r0, [r1, r2]
+ 80012e4:      	b	0x800131c <core::fmt::num::imp::<impl core::fmt::Display for usize>::fmt::h9a905a1ca45cd83b+0xd0> @ imm = #0x34
+ 80012e6:      	movs	r3, #0xa
+ 80012e8:      	cmp	r4, #0x63
+ 80012ea:      	bls	0x80012d2 <core::fmt::num::imp::<impl core::fmt::Display for usize>::fmt::h9a905a1ca45cd83b+0x86> @ imm = #-0x1c
+ 80012ec:      	uxth	r1, r4
+ 80012ee:      	movw	r2, #0x147b
+ 80012f2:      	lsrs	r1, r1, #0x2
+ 80012f4:      	subs	r3, #0x2
+ 80012f6:      	muls	r1, r2, r1
+ 80012f8:      	movs	r2, #0x64
+ 80012fa:      	sub.w	r6, r7, #0x26
+ 80012fe:      	lsrs	r1, r1, #0x11
+ 8001300:      	mls	r2, r1, r2, r4
+ 8001304:      	uxth	r2, r2
+ 8001306:      	ldrh.w	r2, [r0, r2, lsl #1]
+ 800130a:      	strh	r2, [r6, r3]
+ 800130c:      	cmp	r1, #0xa
+ 800130e:      	bhs	0x80012d8 <core::fmt::num::imp::<impl core::fmt::Display for usize>::fmt::h9a905a1ca45cd83b+0x8c> @ imm = #-0x3a
+ 8001310:      	orr	r0, r1, #0x30
+ 8001314:      	subs	r2, r3, #0x1
+ 8001316:      	sub.w	r1, r7, #0x26
+ 800131a:      	strb	r0, [r1, r2]
+ 800131c:      	rsb.w	r0, r2, #0xa
+ 8001320:      	add	r1, r2
+ 8001322:      	movs	r2, #0x1
+ 8001324:      	movs	r3, #0x0
+ 8001326:      	strd	r1, r0, [sp]
+ 800132a:      	mov	r0, r5
+ 800132c:      	movs	r1, #0x1
+ 800132e:      	bl	0x800086e <core::fmt::Formatter::pad_integral::hc0fd9b39f0f8d138> @ imm = #-0xac4
+ 8001332:      	add	sp, #0x1c
+ 8001334:      	pop.w	{r8, r9, r10, r11}
+ 8001338:      	pop	{r4, r5, r6, r7, pc}
+
+0800133a <<&T as core::fmt::Display>::fmt::h60d5399cf94795af>:
+ 800133a:      	mov	r3, r1
+ 800133c:      	ldrd	r1, r2, [r0]
+ 8001340:      	mov	r0, r3
+ 8001342:      	b.w	0x8000b74 <core::fmt::Formatter::pad::h761ef2fdce31a2f7> @ imm = #-0x7d2
+
+08001346 <__aeabi_memcpy4>:
+ 8001346:      	cmp	r2, #0x4
+ 8001348:      	blo	0x800137c <__aeabi_memcpy4+0x36> @ imm = #0x30
+ 800134a:      	push	{r4, r5, r7, lr}
+ 800134c:      	add	r7, sp, #0x8
+ 800134e:      	sub.w	lr, r2, #0x4
+ 8001352:      	movs	r3, #0x1
+ 8001354:      	add.w	r3, r3, lr, lsr #2
+ 8001358:      	ands	r4, r3, #0x3
+ 800135c:      	beq	0x8001388 <__aeabi_memcpy4+0x42> @ imm = #0x28
+ 800135e:      	mov	r3, r1
+ 8001360:      	mov	r12, r0
+ 8001362:      	ldr	r5, [r3], #4
+ 8001366:      	cmp	r4, #0x1
+ 8001368:      	str	r5, [r12], #4
+ 800136c:      	bne	0x8001390 <__aeabi_memcpy4+0x4a> @ imm = #0x20
+ 800136e:      	mov	r0, r12
+ 8001370:      	mov	r1, r3
+ 8001372:      	mov	r2, lr
+ 8001374:      	cmp.w	lr, #0xc
+ 8001378:      	bhs	0x80013b4 <__aeabi_memcpy4+0x6e> @ imm = #0x38
+ 800137a:      	b	0x80013de <__aeabi_memcpy4+0x98> @ imm = #0x60
+ 800137c:      	mov	r3, r1
+ 800137e:      	mov	r12, r0
+ 8001380:      	mov	r0, r12
+ 8001382:      	mov	r1, r3
+ 8001384:      	b.w	0x80013ea <compiler_builtins::mem::memcpy::h10319ccbd26fe8e1> @ imm = #0x62
+ 8001388:      	cmp.w	lr, #0xc
+ 800138c:      	bhs	0x80013b4 <__aeabi_memcpy4+0x6e> @ imm = #0x24
+ 800138e:      	b	0x80013de <__aeabi_memcpy4+0x98> @ imm = #0x4c
+ 8001390:      	ldr	r3, [r1, #0x4]
+ 8001392:      	cmp	r4, #0x2
+ 8001394:      	str	r3, [r0, #0x4]
+ 8001396:      	bne	0x80013a0 <__aeabi_memcpy4+0x5a> @ imm = #0x6
+ 8001398:      	subs	r2, #0x8
+ 800139a:      	adds	r1, #0x8
+ 800139c:      	adds	r0, #0x8
+ 800139e:      	b	0x80013aa <__aeabi_memcpy4+0x64> @ imm = #0x8
+ 80013a0:      	ldr	r3, [r1, #0x8]
+ 80013a2:      	subs	r2, #0xc
+ 80013a4:      	str	r3, [r0, #0x8]
+ 80013a6:      	adds	r1, #0xc
+ 80013a8:      	adds	r0, #0xc
+ 80013aa:      	mov	r12, r0
+ 80013ac:      	mov	r3, r1
+ 80013ae:      	cmp.w	lr, #0xc
+ 80013b2:      	blo	0x80013de <__aeabi_memcpy4+0x98> @ imm = #0x28
+ 80013b4:      	mov	r12, r0
+ 80013b6:      	mov	r3, r1
+ 80013b8:      	ldr	r0, [r3]
+ 80013ba:      	subs	r2, #0x10
+ 80013bc:      	str.w	r0, [r12]
+ 80013c0:      	cmp	r2, #0x3
+ 80013c2:      	ldr	r0, [r3, #0x4]
+ 80013c4:      	str.w	r0, [r12, #0x4]
+ 80013c8:      	ldr	r0, [r3, #0x8]
+ 80013ca:      	str.w	r0, [r12, #0x8]
+ 80013ce:      	ldr	r0, [r3, #0xc]
+ 80013d0:      	add.w	r3, r3, #0x10
+ 80013d4:      	str.w	r0, [r12, #0xc]
+ 80013d8:      	add.w	r12, r12, #0x10
+ 80013dc:      	bhi	0x80013b8 <__aeabi_memcpy4+0x72> @ imm = #-0x28
+ 80013de:      	pop.w	{r4, r5, r7, lr}
+ 80013e2:      	mov	r0, r12
+ 80013e4:      	mov	r1, r3
+ 80013e6:      	b.w	0x80013ea <compiler_builtins::mem::memcpy::h10319ccbd26fe8e1> @ imm = #0x0
+
+080013ea <compiler_builtins::mem::memcpy::h10319ccbd26fe8e1>:
+ 80013ea:      	push	{r4, r5, r6, r7, lr}
+ 80013ec:      	add	r7, sp, #0xc
+ 80013ee:      	push.w	{r8, r9, r10}
+ 80013f2:      	cmp	r2, #0x10
+ 80013f4:      	blo	0x8001434 <compiler_builtins::mem::memcpy::h10319ccbd26fe8e1+0x4a> @ imm = #0x3c
+ 80013f6:      	rsbs	r3, r0, #0
+ 80013f8:      	and	r8, r3, #0x3
+ 80013fc:      	add.w	r3, r0, r8
+ 8001400:      	cmp	r3, r0
+ 8001402:      	bls	0x800146c <compiler_builtins::mem::memcpy::h10319ccbd26fe8e1+0x82> @ imm = #0x66
+ 8001404:      	sub.w	r12, r8, #0x1
+ 8001408:      	cmp.w	r8, #0x0
+ 800140c:      	mov	r6, r0
+ 800140e:      	mov	r5, r1
+ 8001410:      	beq	0x8001448 <compiler_builtins::mem::memcpy::h10319ccbd26fe8e1+0x5e> @ imm = #0x34
+ 8001412:      	mov	r5, r1
+ 8001414:      	mov	r6, r0
+ 8001416:      	ldrb	lr, [r5], #1
+ 800141a:      	cmp.w	r8, #0x1
+ 800141e:      	strb	lr, [r6], #1
+ 8001422:      	beq	0x8001448 <compiler_builtins::mem::memcpy::h10319ccbd26fe8e1+0x5e> @ imm = #0x22
+ 8001424:      	ldrb	r6, [r1, #0x1]
+ 8001426:      	cmp.w	r8, #0x2
+ 800142a:      	strb	r6, [r0, #0x1]
+ 800142c:      	bne	0x8001440 <compiler_builtins::mem::memcpy::h10319ccbd26fe8e1+0x56> @ imm = #0x10
+ 800142e:      	adds	r5, r1, #0x2
+ 8001430:      	adds	r6, r0, #0x2
+ 8001432:      	b	0x8001448 <compiler_builtins::mem::memcpy::h10319ccbd26fe8e1+0x5e> @ imm = #0x12
+ 8001434:      	mov	r12, r0
+ 8001436:      	add.w	r3, r12, r2
+ 800143a:      	cmp	r12, r3
+ 800143c:      	blo	0x80014bc <compiler_builtins::mem::memcpy::h10319ccbd26fe8e1+0xd2> @ imm = #0x7c
+ 800143e:      	b	0x8001516 <compiler_builtins::mem::memcpy::h10319ccbd26fe8e1+0x12c> @ imm = #0xd4
+ 8001440:      	ldrb	r6, [r1, #0x2]
+ 8001442:      	adds	r5, r1, #0x3
+ 8001444:      	strb	r6, [r0, #0x2]
+ 8001446:      	adds	r6, r0, #0x3
+ 8001448:      	cmp.w	r12, #0x3
+ 800144c:      	blo	0x800146c <compiler_builtins::mem::memcpy::h10319ccbd26fe8e1+0x82> @ imm = #0x1c
+ 800144e:      	subs	r5, #0x4
+ 8001450:      	subs	r6, #0x4
+ 8001452:      	ldrb	r4, [r5, #4]!
+ 8001456:      	strb	r4, [r6, #4]!
+ 800145a:      	ldrb	r4, [r5, #0x1]
+ 800145c:      	strb	r4, [r6, #0x1]
+ 800145e:      	ldrb	r4, [r5, #0x2]
+ 8001460:      	strb	r4, [r6, #0x2]
+ 8001462:      	ldrb	r4, [r5, #0x3]
+ 8001464:      	strb	r4, [r6, #0x3]
+ 8001466:      	adds	r4, r6, #0x4
+ 8001468:      	cmp	r4, r3
+ 800146a:      	bne	0x8001452 <compiler_builtins::mem::memcpy::h10319ccbd26fe8e1+0x68> @ imm = #-0x1c
+ 800146c:      	sub.w	lr, r2, r8
+ 8001470:      	add	r1, r8
+ 8001472:      	bic	r2, lr, #0x3
+ 8001476:      	add.w	r12, r3, r2
+ 800147a:      	lsls	r4, r1, #0x1e
+ 800147c:      	bne	0x8001530 <compiler_builtins::mem::memcpy::h10319ccbd26fe8e1+0x146> @ imm = #0xb0
+ 800147e:      	cmp	r3, r12
+ 8001480:      	bhs	0x80014ae <compiler_builtins::mem::memcpy::h10319ccbd26fe8e1+0xc4> @ imm = #0x2a
+ 8001482:      	mov	r4, r1
+ 8001484:      	ldr	r5, [r4]
+ 8001486:      	str	r5, [r3], #4
+ 800148a:      	cmp	r3, r12
+ 800148c:      	bhs	0x80014ae <compiler_builtins::mem::memcpy::h10319ccbd26fe8e1+0xc4> @ imm = #0x1e
+ 800148e:      	ldr	r5, [r4, #0x4]
+ 8001490:      	str	r5, [r3], #4
+ 8001494:      	cmp	r3, r12
+ 8001496:      	ittt	lo
+ 8001498:      	ldrlo	r5, [r4, #0x8]
+ 800149a:      	strlo	r5, [r3], #4
+ 800149e:      	cmplo	r3, r12
+ 80014a0:      	bhs	0x80014ae <compiler_builtins::mem::memcpy::h10319ccbd26fe8e1+0xc4> @ imm = #0xa
+ 80014a2:      	ldr	r5, [r4, #0xc]
+ 80014a4:      	adds	r4, #0x10
+ 80014a6:      	str	r5, [r3], #4
+ 80014aa:      	cmp	r3, r12
+ 80014ac:      	blo	0x8001484 <compiler_builtins::mem::memcpy::h10319ccbd26fe8e1+0x9a> @ imm = #-0x2c
+ 80014ae:      	add	r1, r2
+ 80014b0:      	and	r2, lr, #0x3
+ 80014b4:      	add.w	r3, r12, r2
+ 80014b8:      	cmp	r12, r3
+ 80014ba:      	bhs	0x8001516 <compiler_builtins::mem::memcpy::h10319ccbd26fe8e1+0x12c> @ imm = #0x58
+ 80014bc:      	ands	r4, r2, #0x3
+ 80014c0:      	sub.w	lr, r2, #0x1
+ 80014c4:      	beq	0x80014ee <compiler_builtins::mem::memcpy::h10319ccbd26fe8e1+0x104> @ imm = #0x26
+ 80014c6:      	mov	r6, r1
+ 80014c8:      	mov	r5, r12
+ 80014ca:      	ldrb	r2, [r6], #1
+ 80014ce:      	cmp	r4, #0x1
+ 80014d0:      	strb	r2, [r5], #1
+ 80014d4:      	beq	0x80014f2 <compiler_builtins::mem::memcpy::h10319ccbd26fe8e1+0x108> @ imm = #0x1a
+ 80014d6:      	ldrb	r2, [r1, #0x1]
+ 80014d8:      	cmp	r4, #0x2
+ 80014da:      	strb.w	r2, [r12, #0x1]
+ 80014de:      	bne	0x800151c <compiler_builtins::mem::memcpy::h10319ccbd26fe8e1+0x132> @ imm = #0x3a
+ 80014e0:      	adds	r6, r1, #0x2
+ 80014e2:      	add.w	r5, r12, #0x2
+ 80014e6:      	cmp.w	lr, #0x3
+ 80014ea:      	bhs	0x80014f8 <compiler_builtins::mem::memcpy::h10319ccbd26fe8e1+0x10e> @ imm = #0xa
+ 80014ec:      	b	0x8001516 <compiler_builtins::mem::memcpy::h10319ccbd26fe8e1+0x12c> @ imm = #0x26
+ 80014ee:      	mov	r5, r12
+ 80014f0:      	mov	r6, r1
+ 80014f2:      	cmp.w	lr, #0x3
+ 80014f6:      	blo	0x8001516 <compiler_builtins::mem::memcpy::h10319ccbd26fe8e1+0x12c> @ imm = #0x1c
+ 80014f8:      	subs	r1, r6, #0x4
+ 80014fa:      	subs	r2, r5, #0x4
+ 80014fc:      	ldrb	r6, [r1, #4]!
+ 8001500:      	strb	r6, [r2, #4]!
+ 8001504:      	ldrb	r6, [r1, #0x1]
+ 8001506:      	strb	r6, [r2, #0x1]
+ 8001508:      	ldrb	r6, [r1, #0x2]
+ 800150a:      	strb	r6, [r2, #0x2]
+ 800150c:      	ldrb	r6, [r1, #0x3]
+ 800150e:      	strb	r6, [r2, #0x3]
+ 8001510:      	adds	r6, r2, #0x4
+ 8001512:      	cmp	r6, r3
+ 8001514:      	bne	0x80014fc <compiler_builtins::mem::memcpy::h10319ccbd26fe8e1+0x112> @ imm = #-0x1c
+ 8001516:      	pop.w	{r8, r9, r10}
+ 800151a:      	pop	{r4, r5, r6, r7, pc}
+ 800151c:      	adds	r6, r1, #0x3
+ 800151e:      	add.w	r5, r12, #0x3
+ 8001522:      	ldrb	r2, [r1, #0x2]
+ 8001524:      	strb.w	r2, [r12, #0x2]
+ 8001528:      	cmp.w	lr, #0x3
+ 800152c:      	bhs	0x80014f8 <compiler_builtins::mem::memcpy::h10319ccbd26fe8e1+0x10e> @ imm = #-0x38
+ 800152e:      	b	0x8001516 <compiler_builtins::mem::memcpy::h10319ccbd26fe8e1+0x12c> @ imm = #-0x1c
+ 8001530:      	cmp	r3, r12
+ 8001532:      	bhs	0x80014ae <compiler_builtins::mem::memcpy::h10319ccbd26fe8e1+0xc4> @ imm = #-0x88
+ 8001534:      	movs	r4, #0x18
+ 8001536:      	bic	r6, r1, #0x3
+ 800153a:      	and.w	r8, r4, r1, lsl #3
+ 800153e:      	lsls	r4, r1, #0x3
+ 8001540:      	rsb.w	r9, r4, #0x0
+ 8001544:      	ldr	r4, [r6]
+ 8001546:      	add.w	r5, r6, #0x8
+ 800154a:      	and	r9, r9, #0x18
+ 800154e:      	ldr	r6, [r5, #-4]
+ 8001552:      	lsr.w	r10, r4, r8
+ 8001556:      	lsl.w	r4, r6, r9
+ 800155a:      	orr.w	r4, r4, r10
+ 800155e:      	str	r4, [r3], #4
+ 8001562:      	cmp	r3, r12
+ 8001564:      	bhs	0x80014ae <compiler_builtins::mem::memcpy::h10319ccbd26fe8e1+0xc4> @ imm = #-0xba
+ 8001566:      	ldr	r4, [r5]
+ 8001568:      	lsr.w	r10, r6, r8
+ 800156c:      	lsl.w	r6, r4, r9
+ 8001570:      	orr.w	r6, r6, r10
+ 8001574:      	str	r6, [r3], #4
+ 8001578:      	cmp	r3, r12
+ 800157a:      	itttt	lo
+ 800157c:      	ldrlo	r6, [r5, #0x4]
+ 800157e:      	lsrlo.w	r10, r4, r8
+ 8001582:      	lsllo.w	r4, r6, r9
+ 8001586:      	orrlo.w	r4, r4, r10
+ 800158a:      	itt	lo
+ 800158c:      	strlo	r4, [r3], #4
+ 8001590:      	cmplo	r3, r12
+ 8001592:      	bhs.w	0x80014ae <compiler_builtins::mem::memcpy::h10319ccbd26fe8e1+0xc4> @ imm = #-0xe8
+ 8001596:      	ldr	r4, [r5, #0x8]
+ 8001598:      	lsr.w	r10, r6, r8
+ 800159c:      	adds	r5, #0x10
+ 800159e:      	lsl.w	r6, r4, r9
+ 80015a2:      	orr.w	r6, r6, r10
+ 80015a6:      	str	r6, [r3], #4
+ 80015aa:      	cmp	r3, r12
+ 80015ac:      	blo	0x800154e <compiler_builtins::mem::memcpy::h10319ccbd26fe8e1+0x164> @ imm = #-0x62
+ 80015ae:      	b	0x80014ae <compiler_builtins::mem::memcpy::h10319ccbd26fe8e1+0xc4> @ imm = #-0x104
+
+080015b0 <HardFaultTrampoline>:
+ 80015b0:      	mov	r0, lr
+ 80015b2:      	movs	r1, #0x4
+ 80015b4:      	tst	r0, r1
+ 80015b6:      	bne	0x80015be <HardFaultTrampoline+0xe> @ imm = #0x4
+ 80015b8:      	mrs	r0, msp
+ 80015bc:      	b	0x80015c4 <HardFault_>  @ imm = #0x4
+ 80015be:      	mrs	r0, psp
+ 80015c2:      	b	0x80015c4 <HardFault_>  @ imm = #-0x2
+
+080015c4 <HardFault_>:
+ 80015c4:      	b	0x80015c4 <HardFault_>  @ imm = #-0x4
+ 80015c6:      	bmi	0x8001572 <compiler_builtins::mem::memcpy::h10319ccbd26fe8e1+0x188> @ imm = #-0x58
